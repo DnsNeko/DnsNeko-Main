@@ -1,0 +1,405 @@
+参数
+options
+创建 earth-flyline 实例所需参数配置
+
+options.dom（必填）
+
+类型: HTMLElement 说明：dom容器（需设置宽高）
+options.autoRotate
+
+类型: boolean 说明: 是否自转 默认：true
+options.rotateSpeed
+
+类型: number 说明: 自转速度 默认：0.01
+options.map
+
+类型: string 说明: 已注册地图名称 默认：-
+options.mode
+
+类型: string 说明: 渲染模式 默认：3d
+options.limitFps
+
+类型: boolean 说明：是否锁定30帧 默认：false
+options.debugHelper
+
+类型: boolean 说明：是否挂载内置调试面板（默认关闭，示例 App 已开启） 默认：false 示例
+const chartInstance = chart.init({
+  dom,
+  map: "world",
+  debugHelper: true, // 打开调试面板
+});
+面板支持拖拽移动、去掉滚动条限制，控件初始值与初始化配置保持一致。
+可视化实时调整：自转开关与速度、停悬停转、缩放开关、背景色/透明度、地球材质切换（保留贴图，支持 Phong/Basic/Lambert/Matcap/Normal）、光圈开关/颜色/尺寸、地图填充/边框/透明度、飞行路径颜色与显隐、散点颜色与尺寸、hover 样式、像素比等。
+操作直接作用于已渲染对象（背景/地图/光圈/散点等实时更新），飞线与点样式去重缓存生效，Raycaster 复用。
+支持一键复制当前配置，转速滑条不再出现叠加问题。
+options.light
+
+类型: enum 
+说明: 光照类型，目前支持 “AmbientLight” | “PointLight” | “DirectionalLight” | “RectAreaLight”
+
+ 默认：-
+options.config
+内置模型样式配置
+
+config.R
+
+类型: number 说明: 地球半径 默认: 150
+config.pixelRatio
+
+类型: number 说明: ChartScene 像素比（可配合 debug 面板实时调节，平衡清晰度与性能） 默认: window.devicePixelRatio 举例
+{
+  "pixelRatio": 1.5
+}
+config.stopRotateByHover
+
+类型: boolean 说明: 地球自转是否受到鼠标悬停的影响 默认：true
+例如: stopRotateByHover === true && autoRotate === true,鼠标悬停则地球停止自转
+
+
+stopRotateByHover === false && autoRotate === true鼠标悬停则地球不受影响会继续自转
+
+config.bgStyle
+
+类型: object 说明: 场景背景色 默认
+{
+  color: "#040D21",
+  opacity: 1,
+}
+config.texture （只支持 3D 模式）
+
+类型: object 
+说明: 地球/地图的贴图效果,如果使用 mixed 则是 json 地图文件和贴图混合使用
+
+ 默认
+js 绘制。
+
+// 举个例子，我们希望加拿大这个国家有独立的贴图样式，而其他的区域照旧通过 js 的方式绘制普通地图。
+// 那么想实现这种效果有两种方式
+// 1、应该是在注册地图前，处理一次地图数据，把加拿大相关数据给排除掉再进行地图注册。组件就不会绘制相关区域，这样贴图自然而然就显示出来了
+// 2、我们不想处理地图文件，那么我们可以通过设置 config.regions.Canada.show 为 false，组件同样不会渲染该片区域。
+import imageEarth from "./map/earth.png";
+
+{
+path:imageEarth, //图片地址 格式可以是 img 图片 或者 svg,
+mixed: false, //是否混合地图和地球贴图 如果为 true 记得注册 json 地图文件
+}
+
+config.earth
+
+类型: object 说明: 球体样式配置
+默认
+{
+  color: "#13162c",
+  material: "MeshPhongMaterial", //材质类型
+  dragConfig:{
+    rotationSpeed: 1,//和鼠标的交互速度
+    inertiaFactor: 0.95,//惯性系数 0-1之间 0 为无惯性
+    disableX: true,//是否禁用x轴旋转
+    disableY: false,//是否禁用y轴旋转
+  }
+}
+config.earth.material
+
+类型: string 球体材质 默认: “MeshPhongMaterial”
+“MeshPhongMaterial” | “MeshBasicMaterial” | “MeshLambertMaterial” | “MeshMatcapMaterial” | “MeshNormalMaterial”
+
+
+想要细致了解材质请参考
+
+文档
+
+config.mapStyle
+
+类型: object 说明: 地图样式配置
+
+默认
+{
+  areaColor: "#2e3564", //区域颜色
+  lineColor: "#797eff", //边界线颜色
+  opacity: 1, //区域透明度
+  material: "MeshBasicMaterial", //材质类型，可选 MeshBasicMaterial / MeshLambertMaterial / MeshPhongMaterial
+}
+示例
+chart.init({
+  // ...
+  config: {
+    mapStyle: {
+      areaColor: "#2e3564",
+      lineColor: "#797eff",
+      opacity: 1,
+      material: "MeshBasicMaterial", // 或 MeshLambertMaterial / MeshPhongMaterial
+    },
+  },
+});
+使用提示：MeshBasicMaterial 不依赖光源；MeshLambertMaterial / MeshPhongMaterial 需场景中有光才能正常显示颜色。
+
+config.spriteStyle
+
+类型: object 说明: 地球光圈配置
+
+默认: #797eff
+{
+  color: "#797eff",
+  show: true,//是否展示光圈
+}
+config.pathStyle
+
+类型: object 说明: 飞线路径线配置
+
+默认
+{
+  "color": "#cd79ff",
+  "show": true
+}
+config.flyLineStyle
+
+类型: object 说明: 蝌蚪飞线配置
+
+默认
+{
+  color: "#cd79ff",
+  duration:2000, // 一个完成动画所需时间(单位毫秒)，值越小动画速度越快
+  delay:0,//延迟执行时间默认
+  repeat:Infinity,//循环次数 无限循环
+  onComplete:(params)=>{ //当repeat循环次数用尽之后的回调 当repeat为无限循环 则永不触发
+    //do something
+  }
+}
+config.roadStyle
+
+类型: object 说明: 路线图配置
+
+默认
+//因为路线图包含了路径和飞线 所以支持 flyLineStyle 和 pathStyle 的所有配置
+{
+  flyLineStyle:{
+    color: "#cd79ff",
+    duration:2000, // 一个完成动画所需时间(单位毫秒)，值越小动画速度越快
+    delay:0,//延迟执行时间默认
+    repeat:Infinity,//循环次数 无限循环
+    onComplete:(params)=>{ //当repeat循环次数用尽之后的回调 当repeat为无限循环 则永不触发
+      //do something
+    }
+  },
+  pathStyle:{
+    color: "#cd79ff",
+  }
+}
+config.scatterStyle
+
+类型: object 说明: 涟漪配置
+
+默认
+{
+  color: "#cd79ff",
+  size:config.R * 0.05, //涟漪的尺寸 默认为 半径R*0.05
+  duration:2000, // 一个完成动画所需时间(单位毫秒)，值越小动画速度越快
+  delay:0,//延迟执行时间默认
+  repeat:Infinity,//循环次数 无限循环
+  onComplete:(params)=>{ //当repeat循环次数用尽之后的回调 当repeat为无限循环 则永不触发
+    //do something
+  },
+  customFigure?:false //（该字段查看config.scatterStyle.customFigure详解）
+}
+config.scatterStyle.customFigure
+注意：如果使用该字段则内置的涟漪不生效,动画需要自己配置
+  { //自定义节点样式
+    texture: imgUrl or svgUrl,//自定义节点的贴图 可以是image的url 或者是svg的url
+    rotate:0,//旋转角度
+    animate: { //不配置animate则不会有动画执行,目前只支持 size和opacity的动画
+      from: {
+        size?: 11,
+        opacity?: 0,
+      },
+      to: {
+        size?: [22,11],
+        opacity?: [1,0],
+      },
+    },
+  },
+简单说明：
+我们拿opacity举例：form.opacity === 0为动画开始的初始透明度，to.opacity === [1,0]。表示动画经历三个阶段 0 > 1 >0 动画播放完成
+如果to.opacity === [0.5,1,0.5,0] 则表示动画会经历 0>0.5>1>0.5>0 五个阶段过渡，一轮动画播放完成
+请注意texture字段的图片或者svg需要白色,可以参考本项目下(/src/image/triangel)svg和png图片，颜色可以通过scatterStyle.color字段来控制
+
+
+config.hoverRegionStyle
+
+类型: object 说明: 鼠标hover区域高亮 默认: -
+
+举例
+{
+  "areaColor": "#cd79ff",
+  "opacity": 1,
+  "show": true
+}
+config.barStyle
+
+类型: object 说明: 柱体
+
+默认
+{
+  "color": "#cd79ff",
+  "width": 0.5,
+  "height": 0.5
+}
+
+config.enableZoom
+
+类型: boolean 说明: 是否允许滚轮放大缩小 默认: false
+
+举例
+{
+  "enableZoom": true
+}
+config.zoom
+
+类型: number 说明: 初始化放大倍数 默认: 1
+
+举例
+{
+  "zoom": 1
+}
+
+config.regions
+
+类型: object 说明: 单独配置地图区域的样式（覆盖 mapStyle 同名字段） 默认: -
+
+举例
+chart.init({
+  // ...
+  config: {
+    mapStyle: {
+      material: "MeshBasicMaterial",
+      opacity: 1,
+    },
+    regions: {
+      China: { material: "MeshPhongMaterial", areaColor: "#f00" },
+    },
+  },
+});
+提示：key值取地图json文件 里对应国家 properties.name 字段
+config.wallStyle
+
+类型: object 说明: 边界墙配置
+
+默认
+//因为路线图包含了路径和飞线 所以支持 flyLineStyle 和 pathStyle 的所有配置
+{
+  wallStyle: {
+    color: "#cd79ff", //颜色
+    opacity: 0.5,//透明度
+    height: 2, //墙体高度
+    width: 2,//墙体宽度  一般不做调整
+  }
+}
+//引入地图文件
+import world from "./map/world.json";
+const chartInstance = chart.init(...options)
+const chinaData = world.features.find((item: any) => {
+  return item.properties.name === "China";
+}).geometry.coordinates;
+
+//此处注意因为国家可能是由多个区域组成 比如中国大陆和中国台湾省，所以每一块儿都需要遍历添加
+chinaData.forEach((item: any) => {
+  chartInstance.addData("wall", {
+    data: item,//请注意 data 的数据结构: [[[lon,lat],[lon,lat],[lon,lat]]] 三维数组，第一维代表多边形，第二维代表多边形的点位，第三维代表点位的经纬度
+    style: {
+      opacity: 0.5,
+    },
+  });
+});
+// 或者直接传入 GeoJSON 线数据
+import chinaBoundaryRaw from "./map/china.geojson?raw";
+
+const chinaBoundary = JSON.parse(chinaBoundaryRaw);
+
+chartInstance.addData("wall", {
+  data: chinaBoundary,
+  style: {
+    color: "#6af7ff",
+    opacity: 0.25,
+    height: 0.8,
+    width: 0.35,
+  },
+});
+wall.data 既支持原来的三维线数组，也支持 GeoJSON 线数据：FeatureCollection / Feature / LineString / MultiLineString。
+
+config.mapStreamStyle
+
+类型: object 说明: 流体线
+
+默认
+{
+  "mapStreamStyle": {
+    "color": "#f0f0f0",
+    "opacity": 0.5,
+    "speed": 1,
+    "splitLine": 3
+  }
+}
+//引入地图文件
+import world from "./map/world.json";
+const chartInstance = chart.init(...options);
+const chinaData = world.features.find((item: any) => {
+  return item.properties.name === "China";
+}).geometry.coordinates;
+
+//此处注意因为国家可能是由多个区域组成 比如中国大陆和中国台湾省，所以每一块儿都需要遍历添加
+chinaData.forEach((item: any) => {
+  chartInstance.addData("mapStreamLine", {
+    data: item, //请注意 data 的数据结构: [[[lon,lat],[lon,lat],[lon,lat]]] 三维数组，第一维代表多边形，第二维代表多边形的点位，第三维代表点位的经纬度
+    style: {
+      //...
+    },
+  });
+});
+// 也可以直接传入 GeoJSON 线数据
+import chinaBoundaryRaw from "./map/china.geojson?raw";
+
+const chinaBoundary = JSON.parse(chinaBoundaryRaw);
+
+chartInstance.addData("mapStreamLine", {
+  data: chinaBoundary,
+  style: {
+    color: "#6af7ff",
+    opacity: 0.9,
+    speed: 0,
+    splitLine: 4,
+  },
+});
+mapStreamLine.data 支持原来的三维线数组和 GeoJSON 线数据。speed &gt; 0 为流动线，speed &lt;= 0 为静态线。
+
+config.textMark
+
+类型: object 说明: 文字标记
+
+举例
+{
+  "textMark": {
+    //公共样式配置
+    "style": {
+      "fontSize": 20,
+      "color": "#fff"
+    },
+    "data": [
+      {
+        "position": {
+          "lon": 116.46,
+          "lat": 39.92
+        },
+        "text": "北京",
+        //定制化样式配置
+        "style": {
+          "fontSize": 22,
+          "color": "red"
+        }
+      }
+    ]
+  }
+}
+调试与性能说明
+生命周期销毁时释放 renderer、controls 与事件监听，避免资源泄露。
+Raycaster 复用，飞线/点位样式去重缓存生效；飞线和散点贴图启用纹理缓存，减少重复加载。
+调试面板的背景、地图、光圈、散点、材质等改动会实时作用于已渲染对象。
+支持通过 config.pixelRatio（或调试面板）调节像素比，在清晰度与性能间快速取舍。

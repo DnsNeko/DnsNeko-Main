@@ -1,0 +1,20 @@
+package com.dnsneko.backend.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import lombok.Data;
+
+import java.util.List;
+
+@Data
+public class DomainTransferCreateRequest {
+
+    @NotEmpty(message = "请选择要转移的域名")
+    private List<Long> domainIds;
+
+    @NotBlank(message = "目标用户名/邮箱不能为空")
+    private String targetKeyword;
+
+    @NotBlank(message = "验证码不能为空")
+    private String emailCode;
+}

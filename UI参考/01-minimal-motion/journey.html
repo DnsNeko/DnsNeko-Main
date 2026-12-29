@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>历程 — 林悦</title>
+  <meta name="description" content="林悦的设计职业历程，从 2018 到 2026 的成长轨迹。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { surface: '#FAFAFA', ink: '#09090B', accent: '#2563EB' },
+          fontFamily: { sans: ['Archivo', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
+  </style>
+</head>
+<body class="bg-surface text-ink font-sans antialiased">
+
+  <header class="fixed top-4 left-0 right-0 z-50 px-4" role="banner">
+    <nav aria-label="主导航" class="max-w-5xl mx-auto bg-white/80 backdrop-blur-md border border-zinc-200/60 rounded-full px-6 py-3 flex items-center justify-between shadow-sm">
+      <a href="index.html" class="font-display font-semibold text-lg tracking-tight hover:text-accent transition-colors duration-200">林悦</a>
+      <ul class="flex items-center gap-1 sm:gap-2">
+        <li><a href="index.html" class="px-3 py-1.5 rounded-full text-sm font-medium text-zinc-600 hover:text-ink hover:bg-zinc-100 transition-colors duration-200">首页</a></li>
+        <li><a href="journey.html" class="px-3 py-1.5 rounded-full text-sm font-medium bg-ink text-white transition-colors duration-200" aria-current="page">历程</a></li>
+        <li><a href="works.html" class="px-3 py-1.5 rounded-full text-sm font-medium text-zinc-600 hover:text-ink hover:bg-zinc-100 transition-colors duration-200">作品</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="pt-28 pb-16 px-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="reveal mb-16">
+        <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight">职业历程</h1>
+        <p class="text-zinc-500 mt-4 text-lg leading-relaxed">从视觉设计到用户体验，八年间在上海的设计圈不断深耕，每一步都在靠近「以用户为中心」的设计理想。</p>
+      </div>
+
+      <ol class="relative border-l border-zinc-200 ml-3" aria-label="职业时间线">
+        <li class="reveal mb-12 ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-accent rounded-full ring-4 ring-surface" aria-hidden="true">
+            <span class="w-2 h-2 bg-white rounded-full"></span>
+          </span>
+          <time datetime="2026" class="text-sm font-medium text-accent">2026 — 至今</time>
+          <h2 class="font-display text-xl font-semibold mt-1">独立设计顾问</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">为三家金融科技初创公司提供 UX 战略咨询，主导智汇理财 App 2.0 改版项目。开始在上海交通大学开设「产品设计思维」工作坊。</p>
+        </li>
+
+        <li class="reveal mb-12 ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-zinc-300 rounded-full ring-4 ring-surface" aria-hidden="true"></span>
+          <time datetime="2023" class="text-sm font-medium text-zinc-400">2023 — 2025</time>
+          <h2 class="font-display text-xl font-semibold mt-1">高级 UX 设计师 · 云途科技</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">带领 5 人设计小组，负责企业 SaaS 产品线的体验设计。创建 Nova 设计系统，获 Red Dot 设计奖。推动设计评审流程标准化，设计交付效率提升 40%。</p>
+        </li>
+
+        <li class="reveal mb-12 ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-zinc-300 rounded-full ring-4 ring-surface" aria-hidden="true"></span>
+          <time datetime="2021" class="text-sm font-medium text-zinc-400">2021 — 2023</time>
+          <h2 class="font-display text-xl font-semibold mt-1">UX 设计师 · 微光互动</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">专注消费类 App 设计，完成青禾健康品牌全案。建立用户研究实验室，每月组织 2 场可用性测试。产品 NPS 从 32 提升至 68。</p>
+        </li>
+
+        <li class="reveal mb-12 ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-zinc-300 rounded-full ring-4 ring-surface" aria-hidden="true"></span>
+          <time datetime="2019" class="text-sm font-medium text-zinc-400">2019 — 2021</time>
+          <h2 class="font-display text-xl font-semibold mt-1">UI 设计师 · 像素工坊</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">从视觉设计切入，参与 15+ 移动端项目。系统学习交互设计方法论，完成 NN/g UX 认证课程。第一次独立负责完整 App 界面设计。</p>
+        </li>
+
+        <li class="reveal mb-12 ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-zinc-300 rounded-full ring-4 ring-surface" aria-hidden="true"></span>
+          <time datetime="2018" class="text-sm font-medium text-zinc-400">2018 — 2019</time>
+          <h2 class="font-display text-xl font-semibold mt-1">视觉设计师 · 创想广告</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">毕业后第一份工作，负责品牌平面与网页视觉。在项目中接触到用户体验概念，决定转向 UX 方向。业余时间在 Dribbble 发布作品，积累早期关注者。</p>
+        </li>
+
+        <li class="reveal ml-8">
+          <span class="absolute -left-3 flex items-center justify-center w-6 h-6 bg-zinc-300 rounded-full ring-4 ring-surface" aria-hidden="true"></span>
+          <time datetime="2018" class="text-sm font-medium text-zinc-400">2018</time>
+          <h2 class="font-display text-xl font-semibold mt-1">东华大学 · 视觉传达设计 学士</h2>
+          <p class="text-zinc-600 mt-2 leading-relaxed">以优秀毕业生身份完成学业，毕业设计《城市记忆》获校级最佳设计奖。大学期间在实习中确定了对数字产品设计的热情。</p>
+        </li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="px-4 py-12 border-t border-zinc-200" role="contentinfo">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div>
+        <p class="font-display font-semibold text-lg">林悦</p>
+        <p class="text-sm text-zinc-500 mt-1">UI/UX 设计师 · 上海</p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2 text-sm">
+        <a href="mailto:linyue.design@example.com" class="inline-flex items-center gap-2 text-zinc-600 hover:text-accent transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          linyue.design@example.com
+        </a>
+        <a href="https://www.linkedin.com" class="inline-flex items-center gap-2 text-zinc-600 hover:text-accent transition-colors duration-200" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <p class="max-w-5xl mx-auto text-xs text-zinc-400 mt-8">&copy; 2026 林悦. 保留所有权利。</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+GetTxtRecordForVerify- 生成txt记录
+ 吐槽
+生成txt记录。用于域名、子域名找回、添加子域名验证、批量找回等功能。
+更新时间: 2025-09-09 16:48
+插件下载了解更多
+
+VS Code 插件
+反馈
+安装插件之前，确保已安装 VS Code
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+Alibaba Cloud Developer Toolkit is a collection of extensions that can help access Alibaba Cloud services in Visual Studio Code.
+
+JetBrains 插件
+反馈
+安装插件之前，确保已安装 JetBrains IDE
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+The Alibaba Cloud Developer Toolkit for JetBrains makes it easier to access Alibaba Cloud services.
+流控信息
+请求速率为20/1(s)。
+授权信息
+如下是此API对应的授权信息，用于RAM权限策略语句的Action元素中，为RAM用户或RAM角色授予调用此API的权限。请通过 RAM 访问控制设置，使用方法可参考访问控制帮助文档。
+
+具体说明如下：展开详情
+
+操作	访问级别	资源类型	条件关键字	关联操作
+alidns:GetTxtRecordForVerify
+Get	
+全部资源
+*
+无	无
+请求参数
+字段名称	字段详情
+Lang
+string
+设置请求和接收消息的语言类型，默认为 zh。取值：展开详情
+
+示例值:
+en
+DomainName
+string
+域名名称。可通过调用 DescribeDomains 获取
+
+示例值:
+example.com
+参考取值来源:
+GetMainDomainName
+AddDomain
+DescribeDomains
+Type
+string
+txt 验证的功能。取值：
+
+添加子域验证 : ADD_SUB_DOMAIN
+其他验证：RETRIEVAL
+示例值:
+ADD_SUB_DOMAIN
+返回参数
+字段名称	字段详情
+RR
+string
+主机记录。
+
+示例值:
+aliyun******
+RequestId
+string
+唯一请求识别码。
+
+示例值:
+9CC0D642-49D4-48DE-A1A5-9F218652E4A7
+DomainName
+string
+域名名称。展开详情
+
+示例值:
+example.com
+Value
+string
+记录值。展开详情
+
+示例值:
+c99419e6997f41daaa3e*****
+ParentDomainName
+string
+顶级域
+
+示例值:
+com
+返回示例
+json 格式复制
+{
+  "RR": "aliyun******",
+  "RequestId": "9CC0D642-49D4-48DE-A1A5-9F218652E4A7",
+  "DomainName": "example.com",
+  "Value": "c99419e6997f41daaa3e*****",
+  "ParentDomainName": "com"
+}
+xml 格式复制
+<GetTxtRecordForVerifyResponse>
+    <RequestId>9CC0D642-49D4-48DE-A1A5-9F218652E4A7</RequestId>
+    <DomainName>example.com</DomainName>
+    <RR>aliyunRetrieval</RR>
+    <Value>c99419e6997f41daaa3eS*****</Value>
+</GetTxtRecordForVerifyResponse>
+
+
+AddDomain- 添加域名
+ 吐槽
+根据传入参数添加域名。
+更新时间: 2025-09-09 16:46
+插件下载了解更多
+
+VS Code 插件
+反馈
+安装插件之前，确保已安装 VS Code
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+Alibaba Cloud Developer Toolkit is a collection of extensions that can help access Alibaba Cloud services in Visual Studio Code.
+
+JetBrains 插件
+反馈
+安装插件之前，确保已安装 JetBrains IDE
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+The Alibaba Cloud Developer Toolkit for JetBrains makes it easier to access Alibaba Cloud services.
+接口说明
+域名合法性判断参见： 域名合法性。
+
+流控信息
+请求速率为10/1(s)。更多流控信息，请前往配额中心查看
+授权信息
+如下是此API对应的授权信息，用于RAM权限策略语句的Action元素中，为RAM用户或RAM角色授予调用此API的权限。请通过 RAM 访问控制设置，使用方法可参考访问控制帮助文档。
+
+具体说明如下：展开详情
+
+操作	访问级别	资源类型	条件关键字	关联操作
+alidns:AddDomain
+Create	
+全部资源
+*
+无	无
+请求参数
+字段名称	字段详情
+Lang
+string
+返回值语言，取值：展开详情
+
+示例值:
+en
+DomainName
+string
+域名名称。
+
+示例值:
+example.com
+参考取值来源:
+GetMainDomainName
+AddDnsCacheDomain
+DescribeDomains
+GroupId
+string
+指域名分组 ID。如不填或传空字符或传 defaultGroup，将添加在默认分组下。可通过调用 AddDomainGroup 获取。
+
+示例值:
+defaultGroup
+参考取值来源:
+AddDomainGroup
+UpdateDomainGroup
+ChangeDomainGroup
+ResourceGroupId
+string
+域名在资源管理产品中所属的资源组 ID。默认为空，即属于默认资源组。
+
+示例值:
+******resourcegroupid
+返回参数
+字段名称	字段详情
+GroupName
+string
+域名分组名称。
+
+示例值:
+MyGroup
+DomainId
+string
+域名 ID。
+
+示例值:
+xxxxx6615cf240c697f9f7e207xxxxxx
+RequestId
+string
+请求 ID。
+
+示例值:
+xxx508EF-00FD-xxx9-95A4-1E10BACxxxxx
+DomainName
+string
+域名名称。
+
+示例值:
+example.com
+PunyCode
+string
+只针对中文域名返回 punycode 码。
+
+示例值:
+xn--fsq270a.com
+DnsServers
+object
+GroupId
+string
+域名分组 ID。
+
+示例值:
+defaultGroup
+返回示例
+json 格式复制
+{
+  "GroupName": "MyGroup",
+  "DomainId": "xxxxx6615cf240c697f9f7e207xxxxxx",
+  "RequestId": "xxx508EF-00FD-xxx9-95A4-1E10BACxxxxx",
+  "DomainName": "example.com",
+  "PunyCode": "xn--fsq270a.com",
+  "DnsServers": {
+    "DnsServer": [
+      "{\"DnsServer\": [\"ns1.alidns.com\",\"ns2.alidns.com\"]}"
+    ]
+  },
+  "GroupId": "defaultGroup"
+}
+
+参考错误代码：IdentityVerification.TxtRecord
+TXT记录未设置或者暂时还未生效，请稍后再试。

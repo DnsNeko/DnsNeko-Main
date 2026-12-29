@@ -1,0 +1,5 @@
+# 导出：将镜像保存为 tar 文件
+docker save -o 备份.tar pschiffe/pdns-mysql:latest（镜像名）
+
+# 导入：加载镜像 (会自动还原所有元数据)
+docker load -i 备份.tar

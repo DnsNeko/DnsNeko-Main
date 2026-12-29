@@ -1,0 +1,32 @@
+1.创建目录：
+mkdir -p /data/mysql-master/data
+mkdir -p /data/mysql-master/conf
+
+2.上传 my.cnf 到  /data/mysql-master/conf/
+
+3.创建目录：
+mkdir -p /Docker/MySQL
+
+4.上传 MySql/docker-compose.yml 到 /Docker/MySQL/
+
+5.创建容器：
+cd /Docker/MySQL
+docker compose up -d
+
+6.创建数据库和数据库用户：
+docker exec -it mysql-master mysql -uroot -p
+依次执行：
+CREATE DATABASE powerdns;
+CREATE USER 'pdns'@'%' IDENTIFIED BY '<MySQL-PDNS数据库密码>';
+GRANT ALL PRIVILEGES ON powerdns.* TO 'pdns'@'%';
+FLUSH PRIVILEGES;
+
+7.创建主从复制用户:
+CREATE USER 'repl'@'%' IDENTIFIED BY '<MySQL主从复制密码>';
+GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%';
+FLUSH PRIVILEGES;
+查看：
+SHOW MASTER STATUS;
+得到（示例）：
+mysql-bin.000001
+1234

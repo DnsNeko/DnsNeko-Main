@@ -1,0 +1,1284 @@
+CreateRecord
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:55
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to add a record.
+
+A maximum of 500 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: CreateRecord.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordType	Yes	String	Record type, which is obtained through the record type API. The value contains uppercase letters, such as .A
+RecordLine	Yes	String	Record split zone, which is obtained through the record split zone API.
+Value	Yes	String	Record value, such as , , and .IP : 200.200.200.200CNAME : cname.dnspod.comMX : mail.dnspod.com
+DomainId	No	Integer	Domain ID. The parameter has a higher priority than . If is passed in, will be ignored.DomainIdDomainDomainIdDomain
+SubDomain	No	String	Host record such as . If it is not passed in, it will be by default.www@
+RecordLineId	No	String	Split zone ID, which is obtained through the record split zone API. The value is a string such as . The parameter has a higher priority than . If both of them are passed in, will be used first.10=1RecordLineIdRecordLineRecordLineId
+MX	No	Integer	MX priority, which is required for an MX record and will take effect if the record type is MX. Value range: 1–20.
+TTL	No	Integer	TTL. Value range: 1–604800. The minimum value varies by domain level.
+Weight	No	Integer	Weight information, which is an integer between 0 and 100. It is supported only for enterprise VIP domains. indicates not to pass in this parameter, i.e., not to set the weight.0
+Status	No	String	Initial status of the record. Valid values: ENABLE, DISABLE. Default value: ENABLE. If is passed in, the DNS record won't take effect, and the limit on round-robin DNS won't be verified.DISABLE
+
+3. Output Parameters
+Parameter Name	Type	Description
+RecordId	Integer	Record ID
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Adding a record
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: CreateRecord
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "SubDomain": "bbbb",
+    "RecordType": "A",
+    "RecordLine": "Default",
+    "RecordLineId": "0",
+    "Value": "129.23.32.32",
+    "MX": 0,
+    "TTL": 600,
+    "Weight": 10,
+    "Status": "DISABLE"
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "RecordId": 162
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.DomainIsLocked	You cannot perform this operation on a locked domain.
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.AccountIsBanned	Your account is banned by the system. Please contact us if you have any questions.
+InvalidParameter.CustomMessage	Custom error message.
+InvalidParameter.DnssecAddCnameError	DNSSEC has been enabled for this domain. You cannot add an @CNAME, URL, or framed URL record.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.DomainNotAllowedModifyRecords	You cannot change the DNS record of a domain currently active or invalid.
+InvalidParameter.DomainNotBeian	The domain does not have an ICP filing, so you cannot add a URL record for it.
+InvalidParameter.DomainRecordExist	The record already exists and does not need to be added again.
+InvalidParameter.EmailNotVerified	Sorry, the email address of your account has not been verified.
+InvalidParameter.InvalidWeight	The weight is invalid. Enter an integer between 0 and 100.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.MobileNotVerified	Sorry, the mobile number of your account has not been verified.
+InvalidParameter.MxInvalid	The MX priority is incorrect.
+InvalidParameter.RecordLineInvalid	The record split zone is incorrect.
+InvalidParameter.RecordTypeInvalid	The record type is incorrect.
+InvalidParameter.RecordValueInvalid	The record value is incorrect.
+InvalidParameter.RecordValueLengthInvalid	The DNS record value is too long.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.SubdomainInvalid	The subdomain is incorrect.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UrlValueIllegal	Sorry, the URL failed to be added/enabled because its content did not comply with the DNSPod Terms of Service. Please contact technical support for assistance.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.AAAACountLimit	The number of AAAA records exceeds the limit.
+LimitExceeded.AtNsRecordLimit	The @NS record can be set to the default split zone only.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+LimitExceeded.HiddenUrlExceeded	The DNS plan used by this domain does not support framed URL forwarding, or the number of framed URL forward records exceeds the limit. To use this feature, please purchase more records.
+LimitExceeded.NsCountLimit	The number of NS records exceeds the limit.
+LimitExceeded.RecordTtlLimit	The TTL value of the record exceeds the limit.
+LimitExceeded.SrvCountLimit	The number of SRV records exceeds the limit.
+LimitExceeded.SubdomainLevelLimit	The number of subdomain levels exceeds the limit.
+LimitExceeded.SubdomainRollLimit	The number of round-robin DNS records of the subdomain exceeds the limit.
+LimitExceeded.SubdomainWcardLimit	The number of wildcard levels exceeds the limit.
+LimitExceeded.UrlCountLimit	The number of URL forward records of this domain exceeds the limit. To continue using this feature, please purchase more records.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.IPInBlacklistNotAllowed	Sorry, you cannot add a blocked IP.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+DeleteRecord
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:54
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to delete a record.
+
+A maximum of 500 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DeleteRecord.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordId	Yes	Integer	The record ID. You can view all DNS records and their IDs via the DescribeRecordList API.
+DomainId	No	Integer	The domain ID. DomainId takes priority over Domain. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Deleting a DNS record
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DeleteRecord
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "RecordId": 162
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166"
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.DomainIsLocked	You cannot perform this operation on a locked domain.
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.DomainNotAllowedModifyRecords	You cannot change the DNS record of a domain currently active or invalid.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.RecordIdInvalid	The record number is incorrect.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+ModifyRecord
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:51
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to modify a record.
+
+A maximum of 500 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: ModifyRecord.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordType	Yes	String	Record type, which is obtained through the record type API. The value contains uppercase letters, such as A.
+RecordLine	Yes	String	Record split zone, which is obtained through the record split zone API.
+Value	Yes	String	Record value, such as IP : 200.200.200.200, CNAME : cname.dnspod.com, and MX : mail.dnspod.com.
+RecordId	Yes	Integer	The record ID. You can view all DNS records and their IDs via the DescribeRecordList API.
+DomainId	No	Integer	The domain ID. DomainId takes priority over Domain. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+SubDomain	No	String	Host record such as www. If it is not passed in, it will be @ by default.
+RecordLineId	No	String	Split zone ID, which is obtained through the record split zone API. The value is a string such as 10=1. The RecordLineId parameter has a higher priority than RecordLine. If both of them are passed in, RecordLineId will be used first.
+MX	No	Integer	MX priority, which is required for an MX record and will take effect if the record type is MX. Value range: 1–20.
+TTL	No	Integer	TTL. Value range: 1–604800. The minimum value varies by domain level.
+Weight	No	Integer	Weight information, which is an integer between 0 and 100. It is supported only for enterprise VIP domains. 0 indicates not to pass in this parameter, i.e., not to set the weight.
+Status	No	String	Initial status of the record. Valid values: ENABLE, DISABLE. Default value: ENABLE. If DISABLE is passed in, the DNS record won't take effect, and the limit on round-robin DNS won't be verified.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RecordId	Integer	Record ID
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Adding a record
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: ModifyRecord
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "SubDomain": "bbbb",
+    "RecordType": "A",
+    "RecordLine": "Default",
+    "RecordLineId": "0",
+    "Value": "129.23.32.32",
+    "MX": 0,
+    "TTL": 600,
+    "Weight": 10,
+    "Status": "DISABLE",
+    "RecordId": 162
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "RecordId": 162
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.DomainIsLocked	You cannot perform this operation on a locked domain.
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.AccountIsBanned	Your account is banned by the system. Please contact us if you have any questions.
+InvalidParameter.CustomMessage	Custom error message.
+InvalidParameter.DnssecAddCnameError	DNSSEC has been enabled for this domain. You cannot add an @CNAME, URL, or framed URL record.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.DomainNotAllowedModifyRecords	You cannot change the DNS record of a domain currently active or invalid.
+InvalidParameter.DomainNotBeian	The domain does not have an ICP filing, so you cannot add a URL record for it.
+InvalidParameter.DomainRecordExist	The record already exists and does not need to be added again.
+InvalidParameter.EmailNotVerified	Sorry, the email address of your account has not been verified.
+InvalidParameter.InvalidWeight	The weight is invalid. Enter an integer between 0 and 100.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.MobileNotVerified	Sorry, the mobile number of your account has not been verified.
+InvalidParameter.MxInvalid	The MX priority is incorrect.
+InvalidParameter.RecordIdInvalid	The record number is incorrect.
+InvalidParameter.RecordLineInvalid	The record split zone is incorrect.
+InvalidParameter.RecordTypeInvalid	The record type is incorrect.
+InvalidParameter.RecordValueInvalid	The record value is incorrect.
+InvalidParameter.RecordValueLengthInvalid	The DNS record value is too long.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.SubdomainInvalid	The subdomain is incorrect.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UrlValueIllegal	Sorry, the URL failed to be added/enabled because its content did not comply with the DNSPod Terms of Service. Please contact technical support for assistance.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.AAAACountLimit	The number of AAAA records exceeds the limit.
+LimitExceeded.AtNsRecordLimit	The @NS record can be set to the default split zone only.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+LimitExceeded.HiddenUrlExceeded	The DNS plan used by this domain does not support framed URL forwarding, or the number of framed URL forward records exceeds the limit. To use this feature, please purchase more records.
+LimitExceeded.NsCountLimit	The number of NS records exceeds the limit.
+LimitExceeded.RecordTtlLimit	The TTL value of the record exceeds the limit.
+LimitExceeded.SrvCountLimit	The number of SRV records exceeds the limit.
+LimitExceeded.SubdomainLevelLimit	The number of subdomain levels exceeds the limit.
+LimitExceeded.SubdomainRollLimit	The number of round-robin DNS records of the subdomain exceeds the limit.
+LimitExceeded.SubdomainWcardLimit	The number of wildcard levels exceeds the limit.
+LimitExceeded.UrlCountLimit	The number of URL forward records of this domain exceeds the limit. To continue using this feature, please purchase more records.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.IPInBlacklistNotAllowed	Sorry, you cannot add a blocked IP.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+DescribeRecordList
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:53
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to get the DNS records of a domain.
+
+A maximum of 100 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DescribeRecordList.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	The domain for which DNS records are to be obtained.
+DomainId	No	Integer	The ID of the domain whose DNS records are requested. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+Subdomain	No	String	The host header of a DNS record. If this parameter is passed in, only the DNS record corresponding to this host header will be returned.
+RecordType	No	String	The type of DNS record, such as A, CNAME, NS, AAAA, explicit URL, implicit URL, CAA, or SPF record.
+RecordLine	No	String	The name of the split zone for which DNS records are requested. You can view split zones allowed by this domain via the DescribeRecordLineList API.
+RecordLineId	No	String	The ID of the split zone for which DNS records are requested. If RecordLineId is passed in, RecordLine is ignored. You can view split zones allowed by this domain via the DescribeRecordLineList API.
+GroupId	No	Integer	The group ID passed in to get DNS records in the group.
+Keyword	No	String	The keyword for searching for DNS records. Host headers and record values are supported.
+SortField	No	String	The sorting field. Available values: name, line, type, value, weight, mx, and ttl,updated_on.
+SortType	No	String	The sorting type. Valid values: ASC (ascending, default), DESC (descending).
+Offset	No	Integer	The offset. Default value: 0.
+Limit	No	Integer	The limit. It defaults to 100 and can be up to 3,000.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RecordCountInfo	RecordCountInfo	The record count info.
+RecordList	Array of RecordListItem	The record list result.
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Querying the DNS records of a domain
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeRecordList
+<Common request parameters>
+
+{
+    "Offset": 0,
+    "Limit": 2,
+    "Domain": "shenjianing.com",
+    "DomainId": 123,
+    "Subdomain": "www",
+    "Keyword": "dnspod",
+    "RecordType": "NS",
+    "RecordLine": "Default",
+    "RecordLineId": "0",
+    "SortField": "type",
+    "SortType": "ASC",
+    "GroupId": 34
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "561cdfcb-37a6-47de-b3c5-2b038e2c2276",
+        "RecordCountInfo": {
+            "SubdomainCount": 2,
+            "TotalCount": 2,
+            "ListCount": 2
+        },
+        "RecordList": [
+            {
+                "RecordId": 556507778,
+                "Value": "f1g1ns1.dnspod.net.",
+                "Status": "ENABLE",
+                "UpdatedOn": "2021-03-28 11:27:09",
+                "Name": "@",
+                "Line": "Default",
+                "LineId": "0",
+                "Type": "NS",
+                "Weight": null,
+                "MonitorStatus": "",
+                "Remark": "",
+                "TTL": 86400,
+                "MX": 0
+            },
+            {
+                "RecordId": 556507779,
+                "Value": "f1g1ns2.dnspod.net.",
+                "Status": "ENABLE",
+                "UpdatedOn": "2021-03-28 11:27:09",
+                "Name": "@",
+                "Line": "Default",
+                "LineId": "0",
+                "Type": "NS",
+                "Weight": null,
+                "MonitorStatus": "",
+                "Remark": "",
+                "TTL": 86400,
+                "MX": 0
+            }
+        ]
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+AuthFailure	CAM signature/authentication error.
+FailedOperation	The operation failed.
+FailedOperation.NotDomainOwner	You are not the domain owner.
+FailedOperation.NotRealNamedUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InternalError	Internal error.
+InvalidParameter	Invalid parameter.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.OperateFailed	Operation failed. Please try again later.
+InvalidParameter.ParamInvalid	Parameter format error.
+InvalidParameter.RecordLineInvalid	The record split zone is incorrect.
+InvalidParameter.RecordTypeInvalid	The record type is incorrect.
+InvalidParameter.ResultMoreThan500	The search results contain more than 500 entries. Add one or more keywords.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.LimitInvalid	Error in number of entries per page.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+RequestLimitExceeded	The number of requests exceeds the frequency limit.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+ResourceNotFound.NoDataOfRecord	Empty record list.
+UnauthorizedOperation	Unauthorized operation.
+
+DescribeRecord
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:53
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to get the information of a record.
+
+A maximum of 200 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DescribeRecord.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordId	Yes	Integer	The record ID. You can view all DNS records and their IDs via the DescribeRecordList API.
+DomainId	No	Integer	The domain ID. DomainId takes priority over Domain. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RecordInfo	RecordInfo	Record information
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Getting the information of a record
+This example shows you how to get the information of a record.
+
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeRecord
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "RecordId": 162
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "RecordInfo": {
+            "Id": 158,
+            "SubDomain": "test",
+            "RecordType": "A",
+            "RecordLine": "Baidu",
+            "RecordLineId": "90=0",
+            "Value": "129.23.32.32",
+            "Weight": null,
+            "MX": 0,
+            "TTL": 10,
+            "Enabled": 1,
+            "MonitorStatus": "Ok",
+            "Remark": "Remarks",
+            "UpdatedOn": "2021-03-31 11:38:02",
+            "DomainId": 62
+        }
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.RecordIdInvalid	The record number is incorrect.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+DescribeRecordType
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:52
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to get the record type allowed by the domain level.
+
+A maximum of 20 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DescribeRecordType.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+DomainGrade	Yes	String	Domain level.
++ Original plan. Valid values: D_FREE (Free Plan); D_PLUS (Individual Plus Plan); D_EXTRA (Enterprise 1 Plan); D_EXPERT (Enterprise 2 Plan); D_ULTRA (Enterprise 3 Plan).
++ New plan. Valid values: DP_FREE (Free Version); DP_PLUS (Professional); DP_EXTRA (Enterprise Basic); DP_EXPERT (Enterprise); DP_ULTRA (Ultimate).
+
+3. Output Parameters
+Parameter Name	Type	Description
+TypeList	Array of String	List of record types
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Getting the record type allowed by the domain level
+This example shows you how to get the record type allowed by the domain level.
+
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeRecordType
+<Common request parameters>
+
+{
+    "DomainGrade": "DP_Expert"
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "TypeList": [
+            "A",
+            "CNAME",
+            "MX",
+            "TXT",
+            "NS",
+            "SPF",
+            "SRV",
+            "CAA",
+            "URL",
+            "Framed URL"
+        ]
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InternalError	Internal error.
+InvalidParameter	Invalid parameter.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainGradeInvalid	The domain level is incorrect.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+MissingParameter	The parameter is missing.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+ResourceNotFound	The resource does not exist.
+
+ModifyRecordRemark
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:50
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to set the remarks of a record.
+
+A maximum of 20 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: ModifyRecordRemark.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordId	Yes	Integer	The record ID. You can view all DNS records and their IDs via the DescribeRecordList API.
+DomainId	No	Integer	The domain ID. DomainId takes priority over Domain. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+Remark	No	String	DNS record remarks. To delete the remarks, submit empty content.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Setting the remarks of a record
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: ModifyRecordRemark
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "RecordId": 162,
+    "Remark": "It is the remarks of the DNS record"
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166"
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation.DomainIsLocked	You cannot perform this operation on a locked domain.
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.DomainNotAllowedModifyRecords	You cannot change the DNS record of a domain currently active or invalid.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.RecordIdInvalid	The record number is incorrect.
+InvalidParameter.RemarkLengthExceeded	The length of the remarks exceeds the limit.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+ModifyRecordStatus
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:50
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to modify the DNS record status.
+
+A maximum of 20 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: ModifyRecordStatus.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain
+RecordId	Yes	Integer	The record ID. You can view all DNS records and their IDs via the DescribeRecordList API.
+Status	Yes	String	Record status. Valid values: ENABLE, DISABLE. If DISABLE is passed in, the DNS record won't take effect, and the limit on round-robin DNS won't be verified.
+DomainId	No	Integer	The domain ID. DomainId takes priority over Domain. If DomainId is passed in, Domain is ignored. You can view all Domain and DomainId values via the DescribeDomainList API.
+
+3. Output Parameters
+Parameter Name	Type	Description
+RecordId	Integer	Record ID.
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Setting the record status
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: ModifyRecordStatus
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "RecordId": 161,
+    "Status": "ENABLE"
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "RecordId": 161
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.DomainIsLocked	You cannot perform this operation on a locked domain.
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.CustomMessage	Custom error message.
+InvalidParameter.DnssecAddCnameError	DNSSEC has been enabled for this domain. You cannot add an @CNAME, URL, or framed URL record.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.DomainNotAllowedModifyRecords	You cannot change the DNS record of a domain currently active or invalid.
+InvalidParameter.DomainNotBeian	The domain does not have an ICP filing, so you cannot add a URL record for it.
+InvalidParameter.DomainRecordExist	The record already exists and does not need to be added again.
+InvalidParameter.EmailNotVerified	Sorry, the email address of your account has not been verified.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.MobileNotVerified	Sorry, the mobile number of your account has not been verified.
+InvalidParameter.RecordIdInvalid	The record number is incorrect.
+InvalidParameter.RecordValueInvalid	The record value is incorrect.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.SubdomainInvalid	The subdomain is incorrect.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UrlValueIllegal	Sorry, the URL failed to be added/enabled because its content did not comply with the DNSPod Terms of Service. Please contact technical support for assistance.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.AAAACountLimit	The number of AAAA records exceeds the limit.
+LimitExceeded.AtNsRecordLimit	The @NS record can be set to the default split zone only.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+LimitExceeded.HiddenUrlExceeded	The DNS plan used by this domain does not support framed URL forwarding, or the number of framed URL forward records exceeds the limit. To use this feature, please purchase more records.
+LimitExceeded.NsCountLimit	The number of NS records exceeds the limit.
+LimitExceeded.SrvCountLimit	The number of SRV records exceeds the limit.
+LimitExceeded.SubdomainLevelLimit	The number of subdomain levels exceeds the limit.
+LimitExceeded.SubdomainRollLimit	The number of round-robin DNS records of the subdomain exceeds the limit.
+LimitExceeded.SubdomainWcardLimit	The number of wildcard levels exceeds the limit.
+LimitExceeded.UrlCountLimit	The number of URL forward records of this domain exceeds the limit. To continue using this feature, please purchase more records.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAdmin	You are not an admin.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.
+
+DescribeSubdomainAnalytics
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:09:09
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to collect statistics on the DNS query volume of a subdomain. It helps you understand the traffic and time period distribution and allows you to view statistics in the last three months. It is available only for domains under a paid plan.
+
+A maximum of 20 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DescribeSubdomainAnalytics.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	The domain of the DNS query volume to be queried
+StartDate	Yes	String	Query start date in the format of YYYY-MM-DD
+EndDate	Yes	String	Query end date in the format of YYYY-MM-DD
+Subdomain	Yes	String	The subdomain of the DNS query volume to be queried
+DnsFormat	No	String	DATE: Daily. : HourlyHOUR
+DomainId	No	Integer	The domain ID. takes priority over . If is passed in, is ignored. You can view all and values via the API.DomainIdDomainDomainIdDomainDomainDomainIdDescribeDomainList
+
+3. Output Parameters
+Parameter Name	Type	Description
+Data	Array of DomainAnalyticsDetail	DNS query volume in the current statistical dimension
+Info	SubdomainAnalyticsInfo	Statistics on the DNS query volume of a subdomain
+AliasData	Array of SubdomainAliasAnalyticsItem	DNS query volume of the subdomain alias
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Collecting statistics on the DNS query volume of a subdomain
+This example shows you how to collect statistics on the DNS query volume of a subdomain.
+
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeSubdomainAnalytics
+<Common request parameters>
+
+{
+    "Domain": "example.com",
+    "StartDate": "2022-06-14",
+    "EndDate": "2022-06-14",
+    "Subdomain": "test"
+}
+
+Output Example
+{
+    "Response": {
+        "AliasData": [],
+        "Data": [
+            {
+                "DateKey": "20221201",
+                "HourKey": null,
+                "Num": 0
+            }
+        ],
+        "Info": {
+            "DnsFormat": "DATE",
+            "DnsTotal": 0,
+            "Domain": "zhaodapian.com",
+            "EndDate": "2022-12-01",
+            "StartDate": "2022-12-01",
+            "Subdomain": "test"
+        },
+        "RequestId": "b4aca3e1-c134-4a31-bc07-408d78551449"
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation.DomainIsSpam	You cannot perform this operation on a banned domain.
+FailedOperation.DomainNotInService	Unable to get the DNS query volume because the current domain has not used the DNSPod service.
+FailedOperation.TemporaryError	The number of requests is currently unavailable. Try again later.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameterValue.DomainGradeInvalid	The domain level is incorrect.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+OperationDenied.DomainOwnerAllowedOnly	Only the domain owner can perform this operation.
+
+DescribeRecordLineList
+聚焦模式
+
+字号
+最后更新时间： 2025-08-22 16:08:49
+
+1. API Description
+Domain name for API request: dnspod.intl.tencentcloudapi.com.
+
+This API is used to get the split zones allowed by the domain level.
+
+A maximum of 20 requests can be initiated per second for this API.
+
+We recommend you to use API Explorer
+Try it
+API Explorer provides a range of capabilities, including online call, signature authentication, SDK code generation, and API quick search. It enables you to view the request, response, and auto-generated examples.
+
+2. Input Parameters
+The following request parameter list only provides API request parameters and some common parameters. For the complete common parameter list, see Common Request Parameters.
+
+Parameter Name	Required	Type	Description
+Action	Yes	String	Common Params. The value used for this API: DescribeRecordLineList.
+Version	Yes	String	Common Params. The value used for this API: 2021-03-23.
+Region	No	String	Common Params. This parameter is not required for this API.
+Domain	Yes	String	Domain.
+DomainGrade	Yes	String	Domain level.
++ Original plan. Valid values: (Free Plan); (Individual Plus Plan); (Enterprise 1 Plan); (Enterprise 2 Plan); (Enterprise 3 Plan).
++ New plan. Valid values: (Free Version); (Professional); (Enterprise Basic); (Enterprise); (Ultimate).D_FREED_PLUSD_EXTRAD_EXPERTD_ULTRADP_FREEDP_PLUSDP_EXTRADP_EXPERTDP_ULTRA
+DomainId	No	Integer	The domain ID. takes priority over . If is passed in, is ignored. You can view all and values via the API.DomainIdDomainDomainIdDomainDomainDomainIdDescribeDomainList
+
+3. Output Parameters
+Parameter Name	Type	Description
+LineList	Array of LineInfo	List of split zones.
+LineGroupList	Array of LineGroupInfo	List of split zone groups.
+RequestId	String	The unique request ID, which is returned for each request. RequestId is required for locating a problem.
+
+4. Example
+
+Example1 Setting the remarks of a record
+
+Input Example
+POST / HTTP/1.1
+Host: dnspod.intl.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeRecordLineList
+<Common request parameters>
+
+{
+    "Domain": "dnspod.site",
+    "DomainId": 62,
+    "DomainGrade": "DP_ULTRA"
+}
+
+Output Example
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "LineGroupList": [
+            {
+                "LineId": "998=3",
+                "Name": "Group 2",
+                "LineList": [
+                    "Global",
+                    "The third_line",
+                    "The second_line"
+                ],
+                "Type": "user"
+            },
+            {
+                "Name": "Northeast China",
+                "LineId": "15=1",
+                "LineList": [
+                    "China Mobile, Heilongjiang",
+                    "China Telecom, Heilongjiang",
+                    "China Unicom, Heilongjiang",
+                    "China Mobile, Jilin",
+                    "China Telecom, Jilin",
+                    "China Unicom, Jilin",
+                    "China Mobile, Liaoning",
+                    "China Telecom, Liaoning",
+                    "China Unicom, Liaoning"
+                ],
+                "Type": "system"
+            },
+            {
+                "Name": "Hong Kong/Macao/Taiwan (China)",
+                "LineId": "15=7",
+                "LineList": [
+                    "Hong Kong (China)",
+                    "Macao (China)",
+                    "Taiwan (China)"
+                ],
+                "Type": "system"
+            }
+        ],
+        "LineList": [
+            {
+                "Name": "Default",
+                "LineId": "0"
+            },
+            {
+                "Name": "Global",
+                "LineId": "3=0"
+            },
+            {
+                "Name": "Chinese mainland",
+                "LineId": "7=0"
+            },
+            {
+                "Name": "China Telecom",
+                "LineId": "10=0"
+            },
+            {
+                "Name": "China Unicom",
+                "LineId": "10=1"
+            }
+        ]
+    }
+}
+
+5. Developer Resources
+
+SDK
+TencentCloud API 3.0 integrates SDKs that support various programming languages to make it easier for you to call APIs.
+
+Tencent Cloud SDK 3.0 for Python
+Tencent Cloud SDK 3.0 for Java
+Tencent Cloud SDK 3.0 for PHP
+Tencent Cloud SDK 3.0 for Go
+Tencent Cloud SDK 3.0 for Node.js
+Tencent Cloud SDK 3.0 for .NET
+Tencent Cloud SDK 3.0 for C++
+
+Command Line Interface
+Tencent Cloud CLI 3.0
+
+6. Error Code
+The following only lists the error codes related to the API business logic. For other error codes, see Common Error Codes.
+
+Error Code	Description
+FailedOperation	The operation failed.
+FailedOperation.LoginAreaNotAllowed	The request was rejected due to an unusual login location of your account.
+FailedOperation.LoginFailed	Login failed. Check whether the account and password are correct.
+FailedOperation.UnknowError	The operation has no response. Try again later.
+InvalidParameter.DomainIdInvalid	The domain number is incorrect.
+InvalidParameter.DomainInvalid	The domain is incorrect. Enter a top-level domain such as dnspod.cn.
+InvalidParameter.DomainIsAliaser	This domain is an alias of another domain.
+InvalidParameter.LoginTokenIdError	The token ID is incorrect.
+InvalidParameter.LoginTokenNotExists	The token passed in does not exist.
+InvalidParameter.LoginTokenValidateFailed	Failed to verify the token.
+InvalidParameter.RequestIpLimited	Your IP is invalid, so the request was rejected.
+InvalidParameter.UnrealNameUser	Your account identity has not been verified. Complete identity verification first before performing this operation.
+InvalidParameter.UserNotExists	The user does not exist.
+InvalidParameterValue.DomainGradeInvalid	The domain level is incorrect.
+InvalidParameterValue.DomainNotExists	The current domain is incorrect. Return to the previous step and try again.
+InvalidParameterValue.UserIdInvalid	The user number is incorrect.
+LimitExceeded.FailedLoginLimitExceeded	Your account has been banned by the system due to excessive failed login attempts.
+OperationDenied.NoPermissionToOperateDomain	You have no permission to perform operations on the current domain. Return to the domain list.
+OperationDenied.NotAgent	Your are not a proxy user.
+OperationDenied.NotManagedUser	The user is not under your account.
+RequestLimitExceeded.RequestLimitExceeded	The number of API requests exceeds the limit.

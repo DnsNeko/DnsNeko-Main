@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  powerdns-admin:
+    image: powerdnsadmin/pda-legacy:latest
+    container_name: pdns-admin
+    restart: always
+    ports:
+      - "9191:80"  # 将宿主机的9191端口映射到容器的80端口
+    environment:
+      # 核心配置：使用MySQL作为PowerDNS-Admin自身的数据库
+      - SQLALCHEMY_DATABASE_URI=mysql://PDNS_Admin:<MySQL-PDNS-Admin数据库密码>@172.17.0.1:3306/PDNS_Admin
+      # 连接到PowerDNS API的密钥，必须与pdns.conf中的api-key一致
+      - PDNS_API_KEY=<PDNS-API-KEY>
+      # PowerDNS API的URL
+      - PDNS_API_URL=http://172.17.0.1:10086/api/v1/servers/localhost
+      # 是否启用API，一般设为true
+      - PDNS_API_ENABLED=true
+      # 是否启用验证，建议设置为true
+      - PDNS_SSL_VERIFY=false
+      # Flask应用的安全密钥，请生成一个强随机字符串
+      - SECRET_KEY=<Key>
+      # 其他可选配置
+      - BASIC_AUTH_ENABLED=false
+      - LOG_LEVEL=INFO
+    volumes:
+      - /data/PDNS-Admin:/data  # 挂载数据卷，用于持久化配置（如SQLite）

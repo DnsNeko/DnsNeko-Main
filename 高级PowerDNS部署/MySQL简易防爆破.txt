@@ -1,0 +1,6 @@
+INSTALL PLUGIN CONNECTION_CONTROL SONAME 'connection_control.so';
+INSTALL PLUGIN CONNECTION_CONTROL_FAILED_LOGIN_ATTEMPTS SONAME 'connection_control.so';
+
+SET GLOBAL connection_control_failed_connections_threshold = 5;
+SET GLOBAL connection_control_min_connection_delay = 2000;
+SET GLOBAL connection_control_max_connection_delay = 5000;

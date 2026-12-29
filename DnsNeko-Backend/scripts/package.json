@@ -1,0 +1,12 @@
+{
+  "name": "dnsneko-geo-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "merge-geo-lines": "node merge-geo-lines.mjs"
+  },
+  "dependencies": {
+    "i18n-iso-countries": "^7.14.0",
+    "iso-3166-2": "^1.0.0"
+  }
+}

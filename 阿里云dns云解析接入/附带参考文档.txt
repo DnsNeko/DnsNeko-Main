@@ -1,0 +1,1090 @@
+DescribeDnsProductInstances- 获取付费版DNS产品实例列表
+ 吐槽
+根据传入参数获取付费版DNS产品实例列表。
+更新时间: 2025-09-09 16:48
+插件下载了解更多
+
+VS Code 插件
+反馈
+安装插件之前，确保已安装 VS Code
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+Alibaba Cloud Developer Toolkit is a collection of extensions that can help access Alibaba Cloud services in Visual Studio Code.
+
+JetBrains 插件
+反馈
+安装插件之前，确保已安装 JetBrains IDE
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+The Alibaba Cloud Developer Toolkit for JetBrains makes it easier to access Alibaba Cloud services.
+接口说明
+说明 如果返回参数中未包含域名，则表示该云解析产品尚未绑定任何域名。
+流控信息
+当前云产品API请求速率暂未透出。
+授权信息
+如下是此API对应的授权信息，用于RAM权限策略语句的Action元素中，为RAM用户或RAM角色授予调用此API的权限。请通过 RAM 访问控制设置，使用方法可参考访问控制帮助文档。
+
+具体说明如下：展开详情
+
+操作	访问级别	资源类型	条件关键字	关联操作
+alidns:DescribeDnsProductInstances
+Get	
+Instance
+acs:alidns:*:{#accountId}:instance/*
+无	无
+请求参数
+字段名称	字段详情
+Lang
+string
+返回值语言，取值：展开详情
+
+示例值:
+en
+UserClientIp
+string
+用户端 IP。
+
+示例值:
+192.0.2.0
+PageNumber
+integer<int64>
+当前页数，起始值为 1，默认为 1。
+
+注意 该字段类型为 Long，在序列化/反序列化的过程中可能导致精度丢失，请注意数值不得大于 9007199254740991。
+示例值:
+1
+取值 >= 1
+PageSize
+integer<int64>
+分页查询时设置的每页行数，最大值 100，默认为 20。
+
+注意 该字段类型为 Long，在序列化/反序列化的过程中可能导致精度丢失，请注意数值不得大于 9007199254740991。
+示例值:
+20
+取值 <= 1000
+VersionCode
+string
+云解析产品 code。
+
+示例值:
+version1
+DomainType
+string
+域名类型，大小写不敏感。取值：展开详情
+
+示例值:
+PUBLIC
+OrderBy
+string
+排序参数。取值：展开详情
+
+示例值:
+createDate
+Direction
+string
+排序方向。取值：展开详情
+
+示例值:
+DESC
+返回参数
+字段名称	字段详情
+TotalCount
+integer<int64>
+本次查询获取的付费版 DNS 产品实例数量。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+2
+DomainType
+string
+域名类型，取值：
+
+PUBLIC：权威托管域名（默认值）
+
+CACHE：权威代理域名
+
+示例值:
+PUBLIC
+PageSize
+integer<int64>
+本次查询获取的域名数量。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+2
+RequestId
+string
+唯一请求识别码。
+
+示例值:
+536E9CAD-DB30-4647-AC87-AA5CC38xxxxx
+PageNumber
+integer<int64>
+当前页数，起始值为 1，默认为 1。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+1
+DnsProducts
+object
+返回示例
+json 格式复制
+{
+  "TotalCount": 2,
+  "DomainType": "PUBLIC",
+  "PageSize": 2,
+  "RequestId": "536E9CAD-DB30-4647-AC87-AA5CC38xxxxx",
+  "PageNumber": 1,
+  "DnsProducts": {
+    "DnsProduct": [
+      {
+        "OverseaLine": "海外大洲",
+        "PaymentType": "Subscription",
+        "MonitorNodeCount": 5,
+        "InBlackHole": false,
+        "BindDomainUsedCount": 3,
+        "ISPRegionLines": "电信_浙江",
+        "TTLMinValue": 10,
+        "ISPLines": "中国电信",
+        "SearchEngineLines": "谷歌",
+        "EndTimestamp": 1474335170000,
+        "VersionName": "企业旗舰版",
+        "VersionCode": "version1",
+        "MonitorTaskCount": 2,
+        "BindUsedCount": 1,
+        "Domain": "example.com",
+        "MonitorFrequency": 50,
+        "InClean": false,
+        "URLForwardCount": 20,
+        "StartTimestamp": 1474335170000,
+        "DDosDefendQuery": 50,
+        "InstanceId": "i-8fj",
+        "DDosDefendFlow": 50,
+        "BindCount": 3,
+        "SubDomainLevel": 6,
+        "BindDomainCount": 5,
+        "EndTime": "2015-12-12T00:00Z",
+        "StartTime": "2015-11-12T09:23Z",
+        "OverseaDDosDefendFlow": 1,
+        "RegionLines": true,
+        "Gslb": true,
+        "DnsSecurity": "no",
+        "DnsSLBCount": 15,
+        "AutoRenewal": true
+      }
+    ]
+  }
+}
+xml 格式复制
+<DescribeDnsProductInstancesResponse>
+    <TotalCount>2</TotalCount>
+    <DomainType>PUBLIC</DomainType>
+    <PageSize>2</PageSize>
+    <RequestId>536E9CAD-DB30-4647-AC87-AA5CC38C5382</RequestId>
+    <PageNumber>1</PageNumber>
+    <DnsProducts>
+        <OverseaLine>海外大洲</OverseaLine>
+        <PaymentType>Subscription</PaymentType>
+        <MonitorNodeCount>5</MonitorNodeCount>
+        <InBlackHole>false</InBlackHole>
+        <BindDomainUsedCount>3</BindDomainUsedCount>
+        <ISPRegionLines>电信（省份）、移动（省份）、联通（省份）、教育网（省份）</ISPRegionLines>
+        <TTLMinValue>10</TTLMinValue>
+        <ISPLines>电信、移动、联通、教育网</ISPLines>
+        <SearchEngineLines>搜索引擎、谷歌、百度、必应</SearchEngineLines>
+        <EndTimestamp>1474335170000</EndTimestamp>
+        <VersionName>企业旗舰版</VersionName>
+        <VersionCode>version1</VersionCode>
+        <MonitorTaskCount>2</MonitorTaskCount>
+        <BindUsedCount>1</BindUsedCount>
+        <Domain>example.com</Domain>
+        <MonitorFrequency>50</MonitorFrequency>
+        <InClean>false</InClean>
+        <URLForwardCount>20</URLForwardCount>
+        <StartTimestamp>1474335170000</StartTimestamp>
+        <DDosDefendQuery>50</DDosDefendQuery>
+        <InstanceId>i-8fj</InstanceId>
+        <DDosDefendFlow>50</DDosDefendFlow>
+        <BindCount>3</BindCount>
+        <SubDomainLevel>6</SubDomainLevel>
+        <BindDomainCount>5</BindDomainCount>
+        <EndTime>2015-12-12T09:23Z</EndTime>
+        <StartTime>2015-12-12T09:23Z</StartTime>
+        <OverseaDDosDefendFlow>1</OverseaDDosDefendFlow>
+        <RegionLines>true</RegionLines>
+        <Gslb>true</Gslb>
+        <DnsSecurity>no</DnsSecurity>
+        <DnsSLBCount>15</DnsSLBCount>
+    </DnsProducts>
+</DescribeDnsProductInstancesResponse>
+
+DescribeDnsProductInstance- 获取付费版DNS产品实例详情
+ 吐槽
+根据实例ID获取云解析收费版本产品实例的详情信息。
+更新时间: 2025-09-09 16:48
+插件下载了解更多
+
+VS Code 插件
+反馈
+安装插件之前，确保已安装 VS Code
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+Alibaba Cloud Developer Toolkit is a collection of extensions that can help access Alibaba Cloud services in Visual Studio Code.
+
+JetBrains 插件
+反馈
+安装插件之前，确保已安装 JetBrains IDE
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+The Alibaba Cloud Developer Toolkit for JetBrains makes it easier to access Alibaba Cloud services.
+流控信息
+当前云产品API请求速率暂未透出。
+授权信息
+如下是此API对应的授权信息，用于RAM权限策略语句的Action元素中，为RAM用户或RAM角色授予调用此API的权限。请通过 RAM 访问控制设置，使用方法可参考访问控制帮助文档。
+
+具体说明如下：展开详情
+
+操作	访问级别	资源类型	条件关键字	关联操作
+alidns:DescribeDnsProductInstance
+Get	
+instance
+acs:alidns::{#accountId}:instance/{#instanceId}
+无	无
+请求参数
+字段名称	字段详情
+Lang
+string
+返回值语言，取值：展开详情
+
+示例值:
+en
+枚举值:
+UserClientIp
+string
+用户端 IP。
+
+示例值:
+192.0.2.0
+InstanceId
+string
+实例 ID。可通过调用 DescribeDomainInfo 获取
+
+示例值:
+i-8fxxxx
+参考取值来源:
+ListCloudGtmInstances
+SearchCloudGtmInstances
+DescribeGtmInstances
+CreateCloudGtmInstanceConfig
+返回参数
+字段名称	字段详情
+MonitorNodeCount
+integer<int64>
+监控节点个数。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+5
+InBlackHole
+boolean
+域名是否处于黑洞状态。展开详情
+
+示例值:
+false
+BindDomainCount
+integer<int64>
+适用于个人版、企业旗舰版用户调用，指付费版 DNS 实例可以绑定的域名个数。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+5
+RegionLines
+boolean
+是否是地域线路。展开详情
+
+示例值:
+true
+BindCount
+integer<int64>
+适用于定制版用户调用，指付费版 DNS 实例可支持更换域名次数。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+3
+EndTime
+string
+实例到期时间。
+
+示例值:
+2015-12-12T09:23Z
+StartTimestamp
+integer<int64>
+实例购买时间（时间戳）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+1474335170000
+ISPLines
+string
+运营商解析请求来源线路列表。展开详情
+
+示例值:
+中国电信
+EndTimestamp
+integer<int64>
+实例到期时间（时间戳）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+1474335170000
+DnsServers
+object
+DDosDefendQuery
+integer<int64>
+适用于定制版用户调用，DNS 防护 QPS（万 qps）
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+50
+DnsSecurity
+string
+DNS 安全。取值：展开详情
+
+示例值:
+advanced
+DomainType
+string
+实例类型：展开详情
+
+示例值:
+PUBLIC
+URLForwardCount
+integer<int64>
+URL 转发数量（个）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+20
+TTLMinValue
+integer<int64>
+最小 TTL 值（秒）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+10
+PaymentType
+string
+付费类型。
+
+示例值:
+Subscription
+VersionName
+string
+云解析产品名称。
+
+示例值:
+企业旗舰版
+OverseaLine
+string
+海外线路。
+
+示例值:
+海外大洲
+ISPRegionLines
+string
+运营商解析请求来源线路列表。展开详情
+
+示例值:
+电信_浙江
+Gslb
+boolean
+是否允许 GSLB。展开详情
+
+示例值:
+true
+BindUsedCount
+integer<int64>
+适用于定制版用户调用，指付费版 DNS 实例已使用的更换域名次数。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+1
+RequestId
+string
+唯一请求识别码。
+
+示例值:
+536E9CAD-DB30-4647-AC87-xxxxxxx
+DnsSLBCount
+integer<int64>
+负载均衡（单域名、单线路的 IP 地址容量）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+15
+InstanceId
+string
+云解析产品 ID。
+
+示例值:
+i-8fxxx
+MonitorTaskCount
+integer<int64>
+监控任务数（个）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+2
+StartTime
+string
+购买时间。
+
+示例值:
+2015-12-12T09:23Z
+DDosDefendFlow
+integer<int64>
+DNS 防护流量（单位：G）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+50
+MonitorFrequency
+integer<int64>
+监控频率（单位：分钟）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+50
+SearchEngineLines
+string
+搜索引擎解析请求来源线路列表。展开详情
+
+示例值:
+谷歌
+BindDomainUsedCount
+integer<int64>
+适用于个人版、企业旗舰版用户调用，指付费版 DNS 实例已绑定使用的域名个数。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+3
+VersionCode
+string
+云解析产品 code。
+
+示例值:
+version1
+OverseaDDosDefendFlow
+integer<int64>
+海外 DNS 防护（单位：G）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+1
+InClean
+boolean
+域名是否处于清洗状态。展开详情
+
+示例值:
+false
+SubDomainLevel
+integer<int64>
+子域名级别（个）。
+
+注意 请注意，该值为 Long 类型，在某些语言中可能存在精度丢失的风险，请小心使用。
+示例值:
+6
+Domain
+string
+绑定的域名。展开详情
+
+示例值:
+example.com
+AutoRenewal
+boolean
+实例自动续费状态。展开详情
+
+示例值:
+true
+返回示例
+json 格式复制
+{
+  "MonitorNodeCount": 5,
+  "InBlackHole": false,
+  "BindDomainCount": 5,
+  "RegionLines": true,
+  "BindCount": 3,
+  "EndTime": "2015-12-12T09:23Z",
+  "StartTimestamp": 1474335170000,
+  "ISPLines": "中国电信",
+  "EndTimestamp": 1474335170000,
+  "DnsServers": {
+    "DnsServer": [
+      "{\"DnsServer\": [\"vip1.alidns.com\",\"vip2.alidns.com\"]}"
+    ]
+  },
+  "DDosDefendQuery": 50,
+  "DnsSecurity": "advanced",
+  "DomainType": "PUBLIC",
+  "URLForwardCount": 20,
+  "TTLMinValue": 10,
+  "PaymentType": "Subscription",
+  "VersionName": "企业旗舰版",
+  "OverseaLine": "海外大洲",
+  "ISPRegionLines": "电信_浙江",
+  "Gslb": true,
+  "BindUsedCount": 1,
+  "RequestId": "536E9CAD-DB30-4647-AC87-xxxxxxx",
+  "DnsSLBCount": 15,
+  "InstanceId": "i-8fxxx",
+  "MonitorTaskCount": 2,
+  "StartTime": "2015-12-12T09:23Z",
+  "DDosDefendFlow": 50,
+  "MonitorFrequency": 50,
+  "SearchEngineLines": "谷歌",
+  "BindDomainUsedCount": 3,
+  "VersionCode": "version1",
+  "OverseaDDosDefendFlow": 1,
+  "InClean": false,
+  "SubDomainLevel": 6,
+  "Domain": "example.com",
+  "AutoRenewal": true
+}
+xml 格式复制
+<DescribeDnsProductInstanceResponse>
+    <MonitorNodeCount>5</MonitorNodeCount>
+    <InBlackHole>false</InBlackHole>
+    <BindDomainCount>5</BindDomainCount>
+    <RegionLines>true</RegionLines>
+    <BindCount>3</BindCount>
+    <EndTime>2015-12-12T09:23Z</EndTime>
+    <StartTimestamp>1474335170000</StartTimestamp>
+    <ISPLines>电信、移动、联通、教育网</ISPLines>
+    <EndTimestamp>1474335170000</EndTimestamp>
+    <DnsServers>{"DnsServer": ["vip1.alidns.com","vip2.alidns.com"]}</DnsServers>
+    <DDosDefendQuery>50</DDosDefendQuery>
+    <DnsSecurity>advanced</DnsSecurity>
+    <DomainType>PUBLIC</DomainType>
+    <URLForwardCount>20</URLForwardCount>
+    <TTLMinValue>10</TTLMinValue>
+    <PaymentType>Subscription</PaymentType>
+    <VersionName>企业旗舰版</VersionName>
+    <OverseaLine>海外大洲</OverseaLine>
+    <ISPRegionLines>电信（省份）、移动（省份）、联通（省份）、教育网（省份）</ISPRegionLines>
+    <Gslb>true</Gslb>
+    <BindUsedCount>1</BindUsedCount>
+    <RequestId>536E9CAD-DB30-4647-AC87-AA5CC38C5382</RequestId>
+    <DnsSLBCount>15</DnsSLBCount>
+    <InstanceId>i-8fxxx</InstanceId>
+    <MonitorTaskCount>2</MonitorTaskCount>
+    <StartTime>2015-12-12T09:23Z</StartTime>
+    <DDosDefendFlow>50</DDosDefendFlow>
+    <MonitorFrequency>50</MonitorFrequency>
+    <SearchEngineLines>搜索引擎、谷歌、百度、必应</SearchEngineLines>
+    <BindDomainUsedCount>3</BindDomainUsedCount>
+    <VersionCode>version1</VersionCode>
+    <OverseaDDosDefendFlow>1</OverseaDDosDefendFlow>
+    <InClean>false</InClean>
+    <SubDomainLevel>6</SubDomainLevel>
+    <Domain>example.com</Domain>
+</DescribeDnsProductInstanceResponse>
+
+DescribeDomainInfo - 获取域名信息
+更新时间：2025-09-09 17:05:30
+复制为 MD 格式
+产品详情
+我的收藏
+根据传入参数查询指定域名的信息。
+
+接口说明
+本示例中域名绑定的实例为企业旗舰版。线路枚举信息可以参考 RecordLines 的返回值。
+
+调试
+您可以在OpenAPI Explorer中直接运行该接口，免去您计算签名的困扰。运行成功后，OpenAPI Explorer可以自动生成SDK代码示例。
+
+ 调试
+授权信息
+下表是API对应的授权信息，可以在RAM权限策略语句的Action元素中使用，用来给RAM用户或RAM角色授予调用此API的权限。具体说明如下：
+
+操作：是指具体的权限点。
+
+访问级别：是指每个操作的访问级别，取值为写入（Write）、读取（Read）或列出（List）。
+
+资源类型：是指操作中支持授权的资源类型。具体说明如下：
+
+对于必选的资源类型，用前面加 * 表示。
+
+对于不支持资源级授权的操作，用全部资源表示。
+
+条件关键字：是指云产品自身定义的条件关键字。
+
+关联操作：是指成功执行操作所需要的其他权限。操作者必须同时具备关联操作的权限，操作才能成功。
+
+
+
+
+
+
+操作
+
+访问级别
+
+资源类型
+
+条件关键字
+
+关联操作
+
+alidns:DescribeDomainInfo
+
+get
+
+*全部资源
+
+*
+
+无	无
+请求参数
+
+
+
+
+
+名称
+
+类型
+
+必填
+
+描述
+
+示例值
+
+Lang	
+string
+
+否
+
+返回值语言，取值：
+
+zh：中文
+
+en：英文
+
+默认值：en
+
+en
+
+DomainName	
+string
+
+是
+
+域名名称。可通过调用DescribeDomains 获取
+
+example.com
+
+NeedDetailAttributes	
+boolean
+
+否
+
+是否返回域名详细的属性，取值范围：
+
+true：
+
+false
+
+默认值：false，不需要细节属性。
+
+当值为 true 时，则返回以下数据：lineType、minTtl、recordLineTreeJson、recordLines、lineCode、lineDisplayName、lineName、regionLines、slaveDns。
+
+true
+
+返回参数
+
+
+
+
+名称
+
+类型
+
+描述
+
+示例值
+
+object
+
+RecordLineTreeJson	
+string
+
+树形化解析请求来源线路列表。
+
+{"default":{},"unicom":{},"telecom":{},"mobile":{},"edu":{},"oversea":{},"baidu":{},"biying":{},"google":{}}
+
+GroupName	
+string
+
+域名分组名称。
+
+mygroup
+
+InBlackHole	
+boolean
+
+是否在黑洞中。
+
+false
+
+RegionLines	
+boolean
+
+是否是地域线路。
+
+false
+
+SlaveDns	
+boolean
+
+是否允许有辅助 dns。
+
+true
+
+AliDomain	
+boolean
+
+是否为阿里云万网域名。
+
+true
+
+RequestId	
+string
+
+唯一请求识别码。
+
+536E9CAD-DB30-4647-AC87-AA5CC38C5382
+
+ResourceGroupId	
+string
+
+资源组 ID。
+
+rg-aek3dj3******
+
+InstanceId	
+string
+
+云解析产品 ID。
+
+i-7**
+
+DomainName	
+string
+
+域名名称。
+
+example.com
+
+CreateTime	
+string
+
+创建时间。
+
+2015-12-12T09:23Z
+
+PunyCode	
+string
+
+只针对中文域名返回 punycode 码。
+
+example.com
+
+ DnsServers	
+object
+
+ DnsServer	
+array
+
+域名在解析系统中的 DNS 列表
+
+string
+
+DNS 信息。
+
+["vip3.alidns.com", "vip4.alidns.com"]
+
+Remark	
+string
+
+备注。
+
+remark
+
+GroupId	
+string
+
+域名分组 ID。
+
+2***
+
+VersionCode	
+string
+
+云解析版本 ID。取值范围：
+
+version_enterprise_advanced：企业旗舰版
+
+version_personal 个人版
+
+mianfei：免费版
+
+mianfei
+
+ RecordLines	
+object
+
+ RecordLine	
+array<object>
+
+解析请求来源线路数据列表。
+
+object
+
+FatherCode	
+string
+
+父线路 Code，如果没有则为空。
+
+internal
+
+LineDisplayName	
+string
+
+父线路展示名。
+
+中国地区_西北
+
+LineCode	
+string
+
+子线路 Code。
+
+cn_region_xibei
+
+LineName	
+string
+
+子线路展示名。
+
+西北
+
+DomainId	
+string
+
+域名 ID。
+
+00efd71a-7************
+
+ AvailableTtls	
+object
+
+ AvailableTtl	
+array
+
+域名当前可用 TTL 列表。默认不返回，需要设置 NeedDetailAttributes=true。
+
+string
+
+可用 TTL 列表。
+
+[600,1800,3600,43200,86400]
+
+MinTtl	
+integer
+
+最小 TTL。
+
+1
+
+InClean	
+boolean
+
+是否在清洗中。
+
+false
+
+VersionName	
+string
+
+云解析产品名称。
+
+企业旗舰版
+
+LineType	
+string
+
+解析请求来源线路类型。
+
+region_province
+
+SubDomain	
+boolean
+
+查询的 domain 是否是托管的子域名。 取值：
+
+true
+
+false
+
+false
+
+DomainLoggingSwitchStatus	
+string
+
+日志开关状态
+
+CLOSE：关闭状态 OPEN：开启状态
+
+示例
+正常返回示例
+
+JSON格式
+
+ 
+{
+  "RecordLineTreeJson": "{\"default\":{},\"unicom\":{},\"telecom\":{},\"mobile\":{},\"edu\":{},\"oversea\":{},\"baidu\":{},\"biying\":{},\"google\":{}}",
+  "GroupName": "mygroup",
+  "InBlackHole": false,
+  "RegionLines": false,
+  "SlaveDns": true,
+  "AliDomain": true,
+  "RequestId": "536E9CAD-DB30-4647-AC87-AA5CC38C5382",
+  "ResourceGroupId": "rg-aek3dj3******",
+  "InstanceId": "i-7**",
+  "DomainName": "example.com",
+  "CreateTime": "2015-12-12T09:23Z",
+  "PunyCode": "example.com",
+  "DnsServers": {
+    "DnsServer": [
+      "[\"vip3.alidns.com\", \"vip4.alidns.com\"]"
+    ]
+  },
+  "Remark": "remark",
+  "GroupId": "2***",
+  "VersionCode": "mianfei",
+  "RecordLines": {
+    "RecordLine": [
+      {
+        "FatherCode": "internal",
+        "LineDisplayName": "中国地区_西北",
+        "LineCode": "cn_region_xibei",
+        "LineName": "西北"
+      }
+    ]
+  },
+  "DomainId": "00efd71a-7************",
+  "AvailableTtls": {
+    "AvailableTtl": [
+      "[600,1800,3600,43200,86400]"
+    ]
+  },
+  "MinTtl": 1,
+  "InClean": false,
+  "VersionName": "企业旗舰版",
+  "LineType": "region_province",
+  "SubDomain": false,
+  "DomainLoggingSwitchStatus": "CLOSE：关闭状态\nOPEN：开启状态"
+}
+
+DescribeSupportLines- 获取解析线路列表
+ 吐槽
+查询云解析支持的所有线路列表。
+更新时间: 2025-09-09 16:46
+插件下载了解更多
+
+VS Code 插件
+反馈
+安装插件之前，确保已安装 VS Code
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+Alibaba Cloud Developer Toolkit is a collection of extensions that can help access Alibaba Cloud services in Visual Studio Code.
+
+JetBrains 插件
+反馈
+安装插件之前，确保已安装 JetBrains IDE
+Alibaba Cloud Developer Toolkitbeta
+Alibaba Cloud OpenAPI
+The Alibaba Cloud Developer Toolkit for JetBrains makes it easier to access Alibaba Cloud services.
+流控信息
+当前云产品API请求速率暂未透出。
+授权信息
+如下是此API对应的授权信息，用于RAM权限策略语句的Action元素中，为RAM用户或RAM角色授予调用此API的权限。请通过 RAM 访问控制设置，使用方法可参考访问控制帮助文档。
+
+具体说明如下：展开详情
+
+操作	访问级别	资源类型	条件关键字	关联操作
+alidns:DescribeSupportLines
+Get	
+全部资源
+*
+无	无
+请求参数
+字段名称	字段详情
+Lang
+string
+设置请求和接收消息的语言类型，默认为 zh。取值：展开详情
+
+示例值:
+en
+UserClientIp
+string
+用户端 IP。
+
+示例值:
+1.1.*.*
+DomainName
+string
+域名名称。
+
+示例值:
+example.com
+参考取值来源:
+GetMainDomainName
+AddDomain
+DescribeDomains
+返回参数
+字段名称	字段详情
+RecordLines
+object
+RequestId
+string
+请求 ID。
+
+示例值:
+CFDA0830-7D6E-4C13-8632-B57C7EDCF079
+返回示例
+json 格式复制
+{
+  "RecordLines": {
+    "RecordLine": [
+      {
+        "FatherCode": "unicom",
+        "LineDisplayName": "中国联通_海南",
+        "LineCode": "cn_unicom_hainan",
+        "LineName": "海南"
+      }
+    ]
+  },
+  "RequestId": "CFDA0830-7D6E-4C13-8632-B57C7EDCF079"
+}
+xml 格式复制
+<DescribeSupportLinesResponse>
+    <RecordLines>
+        <FatherCode>unicom</FatherCode>
+        <LineDisplayName>联通_山西</LineDisplayName>
+        <LineCode>cn_unicom_shanxi</LineCode>
+        <LineName>山西</LineName>
+    </RecordLines>
+    <RequestId>CFDA0830-7D6E-4C13-8632-B57C7EDCF079</RequestId>
+</DescribeSupportLinesResponse>

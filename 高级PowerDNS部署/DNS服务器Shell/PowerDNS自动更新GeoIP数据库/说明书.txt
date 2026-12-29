@@ -1,0 +1,11 @@
+上传 update-geolite.sh 到 /Shell
+
+chmod +x /Shell/update-geolite.sh
+
+crontab -e
+
+添加：
+
+0 * * * * /bin/bash /Shell/update-geolite.sh >> /Shell/geolite-updater.log 2>&1
+
+保存退出

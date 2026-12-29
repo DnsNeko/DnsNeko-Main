@@ -1,0 +1,307 @@
+创建添加子域名 Zone 域解析时所需要的 TXT 记录值
+最近更新时间：2025-09-12 02:01:36
+
+我的收藏
+本页目录：
+1. 接口描述
+2. 输入参数
+3. 输出参数
+4. 示例
+示例1 创建添加子域名 Zone 域解析时所需要的 TXT 记录值参数示例
+5. 开发者资源
+腾讯云 API 平台
+API Inspector
+SDK
+命令行工具
+6. 错误码
+1. 接口描述
+接口请求域名： dnspod.tencentcloudapi.com 。
+
+创建添加子域名 Zone 域解析时所需要的 TXT 记录值
+
+默认接口请求频率限制：20次/秒。
+
+推荐使用 API Explorer
+点击调试
+API Explorer 提供了在线调用、签名验证、SDK 代码生成和快速检索接口等能力。您可查看每次调用的请求内容和返回结果以及自动生成 SDK 调用示例。
+2. 输入参数
+以下请求参数列表仅列出了接口请求参数和部分公共参数，完整公共参数列表见 公共请求参数。
+
+参数名称	必选	类型	描述
+Action	是	String	公共参数，本接口取值：CreateSubdomainValidateTXTValue。
+Version	是	String	公共参数，本接口取值：2021-03-23。
+Region	否	String	公共参数，本接口不需要传递此参数。
+DomainZone	是	String	要添加的子域名 Zone 域。
+示例值：sub.dnspod.cn
+3. 输出参数
+参数名称	类型	描述
+Domain	String	需要添加 TXT 记录的主域名。
+示例值：dnspod.cn
+Subdomain	String	需要添加 TXT 记录的主机记录。
+示例值：_dnspodcheck
+RecordType	String	需要添加记录类型。
+示例值：TXT
+Value	String	需要添加 TXT 记录的记录值。
+示例值：3D015C717021A7A639D53673DB781317
+ParentDomain	String	需要添加 TXT 记录的上级域名(可选，主域名和上级域名任选一个添加即可)。
+示例值：sub
+RequestId	String	唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+4. 示例
+示例1 创建添加子域名 Zone 域解析时所需要的 TXT 记录值参数示例
+创建添加子域名 Zone 域解析时所需要的 TXT 记录值
+
+输入示例
+POST / HTTP/1.1
+Host: dnspod.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: CreateSubdomainValidateTXTValue
+<公共请求参数>
+
+{
+    "DomainZone": "sub.dnspod.cn"
+}
+输出示例
+{
+    "Response": {
+        "Domain": "dnspod.cn",
+        "Subdomain": "_dnspodcheck",
+        "RecordType": "TXT",
+        "Value": "3D015C717021A7A639D53673DB781317",
+        "RequestId": "9cd72e8f-0bce-4330-b7d1-dcc402839a0a"
+    }
+}
+5. 开发者资源
+腾讯云 API 平台
+腾讯云 API 平台 是综合 API 文档、错误码、API Explorer 及 SDK 等资源的统一查询平台，方便您从同一入口查询及使用腾讯云提供的所有 API 服务。
+
+API Inspector
+用户可通过 API Inspector 查看控制台每一步操作关联的 API 调用情况，并自动生成各语言版本的 API 代码，也可前往 API Explorer 进行在线调试。
+
+SDK
+云 API 3.0 提供了配套的开发工具集（SDK），支持多种编程语言，能更方便的调用 API。
+
+Tencent Cloud SDK 3.0 for Python: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Java: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for PHP: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Go: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Node.js: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for .NET: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for C++: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Ruby: CNB, GitHub, Gitee
+命令行工具
+Tencent Cloud CLI 3.0
+6. 错误码
+以下仅列出了接口业务逻辑相关的错误码，其他错误码详见 公共错误码。
+
+错误码	描述
+FailedOperation.DomainExists	该域名已在您的列表中，无需重复添加。
+InvalidParameter.SubdomainInvalid	子域名不正确。
+InvalidParameter.UnrealNameUser	未实名认证用户，请先完成实名认证再操作。
+
+
+查看添加子域名 Zone 域解析 TXT 记录值验证状态
+最近更新时间：2025-09-12 02:01:29
+
+我的收藏
+本页目录：
+1. 接口描述
+2. 输入参数
+3. 输出参数
+4. 示例
+示例1 查看添加子域名 Zone 域解析 TXT 记录值验证状态参数示例
+5. 开发者资源
+腾讯云 API 平台
+API Inspector
+SDK
+命令行工具
+6. 错误码
+1. 接口描述
+接口请求域名： dnspod.tencentcloudapi.com 。
+
+查看添加子域名 Zone 域解析 TXT 记录值验证状态
+
+默认接口请求频率限制：20次/秒。
+
+推荐使用 API Explorer
+点击调试
+API Explorer 提供了在线调用、签名验证、SDK 代码生成和快速检索接口等能力。您可查看每次调用的请求内容和返回结果以及自动生成 SDK 调用示例。
+2. 输入参数
+以下请求参数列表仅列出了接口请求参数和部分公共参数，完整公共参数列表见 公共请求参数。
+
+参数名称	必选	类型	描述
+Action	是	String	公共参数，本接口取值：DescribeSubdomainValidateStatus。
+Version	是	String	公共参数，本接口取值：2021-03-23。
+Region	否	String	公共参数，本接口不需要传递此参数。
+DomainZone	是	String	要查看 TXT 记录校验状态的子域名 Zone 域。
+示例值：sub.dnspod.cn
+3. 输出参数
+参数名称	类型	描述
+RequestId	String	唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+4. 示例
+示例1 查看添加子域名 Zone 域解析 TXT 记录值验证状态参数示例
+查看添加子域名 Zone 域解析 TXT 记录值验证状态
+
+输入示例
+POST / HTTP/1.1
+Host: dnspod.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: DescribeSubdomainValidateStatus
+<公共请求参数>
+
+{
+    "DomainZone": "sub.dnspod.cn"
+}
+输出示例
+{
+    "Response": {
+        "RequestId": "32e73135-1f5a-45f2-80c8-0108086462cb"
+    }
+}
+5. 开发者资源
+腾讯云 API 平台
+腾讯云 API 平台 是综合 API 文档、错误码、API Explorer 及 SDK 等资源的统一查询平台，方便您从同一入口查询及使用腾讯云提供的所有 API 服务。
+
+API Inspector
+用户可通过 API Inspector 查看控制台每一步操作关联的 API 调用情况，并自动生成各语言版本的 API 代码，也可前往 API Explorer 进行在线调试。
+
+SDK
+云 API 3.0 提供了配套的开发工具集（SDK），支持多种编程语言，能更方便的调用 API。
+
+Tencent Cloud SDK 3.0 for Python: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Java: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for PHP: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Go: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Node.js: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for .NET: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for C++: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Ruby: CNB, GitHub, Gitee
+命令行工具
+Tencent Cloud CLI 3.0
+6. 错误码
+以下仅列出了接口业务逻辑相关的错误码，其他错误码详见 公共错误码。
+
+错误码	描述
+FailedOperation.DomainExists	该域名已在您的列表中，无需重复添加。
+InvalidParameter.QuhuiTxtNotMatch	TXT 记录无法匹配，请确认记录值是否准确，并再次验证。
+InvalidParameter.QuhuiTxtRecordWait	TXT 记录未设置或暂未生效，请稍后重试。
+InvalidParameter.SubdomainInvalid	子域名不正确。
+InvalidParameter.UnrealNameUser	未实名认证用户，请先完成实名认证再操作。
+
+
+添加域名
+最近更新时间：2025-11-25 01:36:36
+
+我的收藏
+本页目录：
+1. 接口描述
+2. 输入参数
+3. 输出参数
+4. 示例
+示例1 添加域名
+5. 开发者资源
+腾讯云 API 平台
+API Inspector
+SDK
+命令行工具
+6. 错误码
+1. 接口描述
+接口请求域名： dnspod.tencentcloudapi.com 。
+
+添加域名
+
+默认接口请求频率限制：20次/秒。
+
+推荐使用 API Explorer
+点击调试
+API Explorer 提供了在线调用、签名验证、SDK 代码生成和快速检索接口等能力。您可查看每次调用的请求内容和返回结果以及自动生成 SDK 调用示例。
+2. 输入参数
+以下请求参数列表仅列出了接口请求参数和部分公共参数，完整公共参数列表见 公共请求参数。
+
+参数名称	必选	类型	描述
+Action	是	String	公共参数，本接口取值：CreateDomain。
+Version	是	String	公共参数，本接口取值：2021-03-23。
+Region	否	String	公共参数，本接口不需要传递此参数。
+Domain	是	String	域名
+示例值：dnspod.cn
+GroupId	否	Integer	域名分组ID。可以通过接口DescribeDomainGroupList查看当前域名分组信息
+示例值：2
+IsMark	否	String	是否星标域名，"yes"、"no" 分别代表是和否。
+示例值：no
+TransferSubDomain	否	Boolean	添加子域名时，是否迁移相关父域名的解析记录。不传默认为 true
+示例值：true
+Tags.N	否	Array of TagItem	域名绑定的标签
+3. 输出参数
+参数名称	类型	描述
+DomainInfo	DomainCreateInfo	域名信息
+RequestId	String	唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
+4. 示例
+示例1 添加域名
+输入示例
+POST / HTTP/1.1
+Host: dnspod.tencentcloudapi.com
+Content-Type: application/json
+X-TC-Action: CreateDomain
+<公共请求参数>
+
+{
+    "Domain": "dnspod.com",
+    "IsMark": "no",
+    "GroupId": 2
+}
+输出示例
+{
+    "Response": {
+        "RequestId": "ab4f1426-ea15-42ea-8183-dc1b44151166",
+        "DomainInfo": {
+            "Id": 62,
+            "Punycode": "dnspod.com",
+            "Domain": "dnspod.com",
+            "GradeNsList": [
+                "source.dnspod.net",
+                "low.dnspod.net"
+            ]
+        }
+    }
+}
+5. 开发者资源
+腾讯云 API 平台
+腾讯云 API 平台 是综合 API 文档、错误码、API Explorer 及 SDK 等资源的统一查询平台，方便您从同一入口查询及使用腾讯云提供的所有 API 服务。
+
+API Inspector
+用户可通过 API Inspector 查看控制台每一步操作关联的 API 调用情况，并自动生成各语言版本的 API 代码，也可前往 API Explorer 进行在线调试。
+
+SDK
+云 API 3.0 提供了配套的开发工具集（SDK），支持多种编程语言，能更方便的调用 API。
+
+Tencent Cloud SDK 3.0 for Python: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Java: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for PHP: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Go: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Node.js: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for .NET: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for C++: CNB, GitHub, Gitee
+Tencent Cloud SDK 3.0 for Ruby: CNB, GitHub, Gitee
+命令行工具
+Tencent Cloud CLI 3.0
+6. 错误码
+以下仅列出了接口业务逻辑相关的错误码，其他错误码详见 公共错误码。
+
+错误码	描述
+FailedOperation	操作失败。
+FailedOperation.DomainExists	该域名已在您的列表中，无需重复添加。
+FailedOperation.DomainInEnterpriseMailAccount	该域名属于企业邮用户
+FailedOperation.DomainOwnedByOtherUser	该域名已被其他账号添加，可在域名列表中添加取回。
+FailedOperation.TencentCloudForbid	按腾讯云域名新规范，tencentyun.com不允许新增子域名和修改存量解析
+FailedOperation.UnknowError	操作未响应，请稍后重试。
+InvalidParameter.AccountIsBanned	您的账号已被系统封禁，如果您有任何疑问请与我们联系。
+InvalidParameter.DomainInBlackList	该域名涉及违法违规黑名单，无法进行该操作
+InvalidParameter.DomainInvalid	域名不正确，请输入主域名，如 dnspod.cn。
+InvalidParameter.DomainIsAliaser	此域名是其它域名的别名。
+InvalidParameter.DomainIsMyAlias	此域名是自己域名的别名
+InvalidParameter.DomainNotReged	域名还没有注册，无法添加。
+InvalidParameter.EmailNotVerified	抱歉，您的账户还没有通过邮箱验证。
+InvalidParameter.OperateFailed	操作失败，请稍后再试。
+InvalidParameter.QuhuiTxtNotMatch	TXT 记录无法匹配，请确认记录值是否准确，并再次验证。
+InvalidParameter.QuhuiTxtRecordWait	TXT 记录未设置或暂未生效，请稍后重试。
+InvalidParameter.ToolsDomainInvalid	域名无效。
+InvalidParameter.UnrealNameUser	未实名认证用户，请先完成实名认证再操作。

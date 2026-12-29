@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+
+  # 1. PowerDNS-Auth
+  pdns:
+    image: powerdns/pdns-auth-50
+    container_name: pdns-50
+    restart: unless-stopped
+    privileged: true
+    user: root
+
+    #不使用 dnsdist 做限速时启用，共用主机网络
+    #network_mode: host
+
+    cap_add:
+      - NET_BIND_SERVICE
+
+    volumes:
+      # 挂载配置文件（只读）
+      - /data/PDNS-50/pdns.conf:/etc/powerdns/pdns.conf:ro
+      # 挂载 GeoIP 数据库
+      - /data/PDNS-50/GeoIP:/usr/share/GeoIP
+
+    # 端口映射，容器内53映射到服务器5300，5300仅允许本地访问
+    # 使用 dnsdist 做限速时配置，否则使用 host 网络模式，无需配置端口映射
+    ports:
+      - "127.0.0.1:5300:53/tcp"
+      - "127.0.0.1:5300:53/udp"
+
+  # 2. dnsdist 服务 - 前端负载均衡与限速
+  dnsdist:
+    image: powerdns/dnsdist-19
+    container_name: dnsdist
+    restart: unless-stopped
+    privileged: true
+    user: root
+
+    # 共用主机网络，映射/转发规则由 dnsdist.conf 配置
+    network_mode: host
+
+    cap_add:
+      - NET_BIND_SERVICE
+    
+    # 挂载配置文件
+    volumes:
+      - /data/dnsdist/dnsdist.conf:/etc/dnsdist/dnsdist.conf:ro
+
+    # 确保 dnsdist 在 PowerDNS Auth 之后启动
+    depends_on:
+      - pdns

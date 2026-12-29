@@ -1,0 +1,20 @@
+1.创建目录：
+mkdir -p /data/PDNS-50
+mkdir -p /data/PDNS-50/GeoIP
+mkdir -p /data/dnsdist
+mkdir -p /Docker/PDNS
+
+2.上传 pdns.conf 到 /data/PDNS-50/
+
+3.上传 dnsdist.conf 到 /data/dnsdist/
+
+4.上传 GeoIP 数据库（GeoLite2-Country.mmdb，GeoLite2-City.mmdb，GeoLite2-ASN.mmdb）到 /data/PDNS-50/GeoIP/
+
+5.上传 PDNS/docker-compose.yml 到 /Docker/PDNS/
+
+6.创建容器：
+cd /Docker/PDNS
+docker compose up -d
+
+查看日志：
+docker logs pdns-50

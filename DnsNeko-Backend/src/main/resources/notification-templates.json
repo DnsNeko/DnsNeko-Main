@@ -1,0 +1,237 @@
+{
+  "register_success": {
+    "type": "系统通知",
+    "title": "欢迎加入 DnsNeko",
+    "content": "<p>欢迎加入 <strong>DnsNeko</strong>，您的账号已注册成功。</p><p><strong><a href='https://dnsneko.com/user/domain/apply'>访问站点</a></strong> 注册/添加 您的第一个域名！</p><p>问题反馈/技术支持：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "login_success": {
+    "type": "系统通知",
+    "title": "账号登录提醒",
+    "content": "<p>您的账号于 <strong>${loginTime}</strong> 登录成功。</p><p>登录 IP：<strong>${loginIp}</strong></p><p>登录地区：<strong>${loginLocation}</strong></p><p>登录方式：<strong>${loginMethod}</strong></p><p>如非本人操作请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "admin_login_success_mail": {
+    "type": "后台安全提醒",
+    "title": "后台账号登录提醒",
+    "content": "<p>后台账号 <strong>${adminUsername}</strong> 于 <strong>${loginTime}</strong> 登录成功。</p><p>登录 IP：<strong>${loginIp}</strong></p><p>登录地区：<strong>${loginLocation}</strong></p><p>登录方式：<strong>${loginMethod}</strong></p><p>User-Agent：<strong>${userAgent}</strong></p>"
+  },
+  "domain_apply": {
+    "type": "域名通知",
+    "title": "域名注册申请已提交",
+    "content": "<p>您的域名注册申请：“<strong>${domain}</strong>” 已提交，请等待审核，这通常需 <strong>0-2 小时</strong>，有时可能需要等待最多 <strong>12 小时</strong>。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "admin_domain_apply_notice_mail": {
+    "type": "后台业务提醒",
+    "title": "有新的域名注册申请",
+    "content": "<p>用户 <strong>${username}</strong>（${email}）提交了新的域名注册申请。</p><p>申请域名：<strong>${domain}</strong></p><p>根域名：<strong>${rootDomain}</strong></p><p>用途说明：${remark}</p><p><strong style='color:#e6a23c;'>${autoReviewResult}</strong></p><p>申请时间：<strong>${applyTime}</strong></p>"
+  },
+  "domain_audit_passed": {
+    "type": "审核结果",
+    "title": "域名注册成功",
+    "content": "<p>恭喜！您申请的域名 “<strong>${domain}</strong>” 已通过审核！</p><p>请登录 <a href='https://dnsneko.com/user/domain/list'>控制台</a> 管理 DNS 解析</p><br /><p><strong>审核意见：</strong>${reason}</p>"
+  },
+  "domain_audit_rejected": {
+    "type": "审核结果",
+    "title": "域名审核未通过",
+    "content": "<p>抱歉，您申请的域名 “<strong>${domain}</strong>” 未通过审核。</p><p><strong>原因：${reason}</strong></p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_forbidden_notice": {
+    "type": "域名状态通知",
+    "title": "域名禁止操作提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 状态已变更为：<strong style='color: #f56c6c;'>${statusText}</strong></p><p><strong>${noticeBlock}</strong></p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_status_abnormal": {
+    "type": "域名状态通知",
+    "title": "域名状态异常提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 状态已变更为：<strong style='color: #f56c6c;'>${statusText}</strong></p><p><strong>${noticeBlock}</strong></p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_status_restore": {
+    "type": "域名状态通知",
+    "title": "域名状态恢复提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 状态已变更为：<strong style='color: #67c23a;'>${statusText}</strong></p><p><strong>${noticeBlock}</strong></p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "ticket_create": {
+    "type": "工单通知",
+    "title": "工单提交成功",
+    "content": "<p>您的工单 “<strong>${ticketTitle}</strong>” 已提交成功，我们会在1-12小时内回复，请耐心等待。</p><br /><p>若工单长时间未处理请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "admin_ticket_create_notice_mail": {
+    "type": "后台工单提醒",
+    "title": "有新的工单提交",
+    "content": "<p>用户 <strong>${username}</strong>（${email}）提交了新工单。</p><p>工单标题：<strong>${ticketTitle}</strong></p><p>分类：<strong>${category}</strong></p><p>优先级：<strong>${priority}</strong></p><p>提交时间：<strong>${createdAt}</strong></p><p>工单内容：</p><div>${ticketContent}</div>"
+  },
+  "ticket_user_reply": {
+    "type": "工单通知",
+    "title": "工单有新的回复",
+    "content": "<p>您的工单 “<strong>${ticketTitle}</strong>” 有新的回复：</p><div>${replyContent}</div>"
+  },
+  "admin_ticket_user_reply_notice_mail": {
+    "type": "后台工单提醒",
+    "title": "工单有新的用户回复",
+    "content": "<p>用户 <strong>${username}</strong>（${email}）回复了工单。</p><p>工单标题：<strong>${ticketTitle}</strong></p><p>回复时间：<strong>${replyTime}</strong></p><p>回复内容：</p><div>${replyContent}</div>"
+  },
+  "ticket_admin_reply": {
+    "type": "工单通知",
+    "title": "工单有新的管理员回复",
+    "content": "<p>您的工单 “<strong>${ticketTitle}</strong>” 有新的管理员回复：</p><div>${replyContent}</div>"
+  },
+  "ticket_closed_user": {
+    "type": "工单通知",
+    "title": "工单已关闭",
+    "content": "<p>您的工单 “<strong>${ticketTitle}</strong>” 已关闭。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "ticket_closed_admin": {
+    "type": "工单通知",
+    "title": "工单已关闭",
+    "content": "<p>您的工单 “<strong>${ticketTitle}</strong>” 已由管理员关闭。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "profile_updated": {
+    "type": "系统通知",
+    "title": "个人资料已修改",
+    "content": "<p>您的个人资料已更新成功。</p><p>如非本人操作请立即检查账号状态并及时修改密码。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "dns_api_changed": {
+    "type": "安全提醒",
+    "title": "DNS API 设置变更提醒",
+    "content": "<p>您的账号执行了 <strong>${operation}</strong> 操作。</p><p>操作时间：<strong>${changedAt}</strong></p><p>如非本人操作，请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "admin_user_register_notice_mail": {
+    "type": "后台业务提醒",
+    "title": "有新用户注册",
+    "content": "<p>有新用户完成注册。</p><p>用户名：<strong>${username}</strong></p><p>邮箱：<strong>${email}</strong></p><p>注册 IP：<strong>${registerIp}</strong></p><p>注册时间：<strong>${registerTime}</strong></p><p>User-Agent：<strong>${userAgent}</strong></p>"
+  },
+  "security_password_changed": {
+    "type": "安全提醒",
+    "title": "登录密码已修改",
+    "content": "<p>您的登录密码已修改成功。</p><p>操作时间：<strong>${changedAt}</strong></p><p>如非本人操作，请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "account_status_changed": {
+    "type": "账号状态通知",
+    "title": "账号状态已变更",
+    "content": "<p>您的账号状态已由 <strong>${oldStatusText}</strong> 变更为 <strong>${newStatusText}</strong>。</p><p>本次变更原因：${reason}</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "security_email_changed": {
+    "type": "安全提醒",
+    "title": "登录邮箱已修改",
+    "content": "<p>您的登录邮箱已从 <strong>${oldEmail}</strong> 修改为 <strong>${newEmail}</strong>。</p><p>修改时间：<strong>${changedAt}</strong></p><p>如非本人操作，请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "security_two_factor_enabled": {
+    "type": "安全提醒",
+    "title": "TOTP 快速登录已开启",
+    "content": "<p>您的账号已开启 TOTP 快速登录。</p><p>操作时间：<strong>${changedAt}</strong></p><p>如非本人操作，请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "security_two_factor_disabled": {
+    "type": "安全提醒",
+    "title": "TOTP 快速登录已关闭",
+    "content": "<p>您的账号已关闭 TOTP 快速登录。</p><p>操作时间：<strong>${changedAt}</strong></p><p>如非本人操作，请立即检查账号状态。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_renewable_reminder": {
+    "type": "域名通知",
+    "title": "域名可续费提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 当前可续期，当前剩余 <strong>${remainingDays}</strong> 天</p><p>请按需及时续费，避免造成业务中断</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_will_expire_reminder": {
+    "type": "域名通知",
+    "title": "域名即将过期提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 还有 <strong>${remainingDays}</strong> 天到期</p><p>如需继续使用，请及时续费，避免解析中断。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_expired_reminder": {
+    "type": "域名通知",
+    "title": "域名过期提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 已过期，解析已暂停，现已进入保留期。</p><p>${notice}</p><p>若要继续使用，请及时续期，超出保留期限域名将自动注销！</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_cancellation_reminder": {
+    "type": "域名通知",
+    "title": "域名注销提醒",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 已超过到期保留期限，系统已自动注销并删除相关 DNS 记录。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_renew_success": {
+    "type": "域名通知",
+    "title": "域名续期成功",
+    "content": "<p>您的域名 <strong>${domain}</strong> 已成功续期 <strong>${years}</strong> 年，新的到期时间为 <strong>${expireTime}</strong>。</p>"
+  },
+  "self_service_verification_result": {
+    "type": "自助验证",
+    "title": "自助验证流程结果：${result}",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 添加至 <strong>${platformName}</strong> 的自助验证流程已结束。</p><p>操作结果：<strong>${result}</strong></p><p>${detail}</p><p>完成时间：<strong>${finishedAt}</strong></p>"
+  },
+  "domain_transfer_applied_sender": {
+    "type": "域名转移通知",
+    "title": "域名转移申请已提交",
+    "content": "<p>您已申请将域名 “<strong>${domains}</strong>” 转移给用户 <strong>${targetUsername}</strong></p><p>等待对方接受后将完成转移，您将无法再管理相关域名。</p><p>如非本人操作请立即检查账号状态并通过 域名转移 -> 域名转出记录 撤销转移操作。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_transfer_applied_receiver": {
+    "type": "域名转移通知",
+    "title": "您收到新的域名转移申请",
+    "content": "<p>用户 “<strong>${fromUsername}</strong>” 申请将域名 <strong>${domains}</strong> 转移给您</p><p>请及时接受或拒绝，超时未处理将被系统自动拒绝</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_transfer_accepted": {
+    "type": "域名转移通知",
+    "title": "域名转移成功",
+    "content": "<p>域名 “<strong>${domains}</strong>” 已完成转移。</p><p>转出方：<strong>${fromUsername}</strong>，接收方：<strong>${toUsername}</strong>。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_transfer_rejected": {
+    "type": "域名转移通知",
+    "title": "域名转移已被拒绝",
+    "content": "<p>域名 “<strong>${domains}</strong>” 的转移申请已被拒绝。</p><p>原因：${reason}</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_transfer_cancelled": {
+    "type": "域名转移通知",
+    "title": "域名转移已撤销",
+    "content": "<p>域名 “<strong>${domains}</strong>” 的转移申请已被转出方撤销。</p><p>原因：${reason}</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "domain_transfer_timeout": {
+    "type": "域名转移通知",
+    "title": "域名转移已超时终止",
+    "content": "<p>域名 “<strong>${domains}</strong>” 的转移申请因超时未处理，已被系统自动拒绝。</p><p>原因：${reason}</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "shop_promotion_approved": {
+    "type": "商店通知",
+    "title": "推广作品审核通过",
+    "content": "<p>您提交的推广作品已通过审核。</p><p>作品链接：<strong>${workUrl}</strong></p><p>获得 Stars：<strong style='color:#e6a23c;'>+${starsAmount}</strong></p><p>Stars 已发放至您的账户，请前往 <a href='https://dnsneko.com/user/shop'>Stars 商店</a> 查看。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "shop_promotion_rejected": {
+    "type": "商店通知",
+    "title": "推广作品审核未通过",
+    "content": "<p>抱歉，您提交的推广作品未通过审核。</p><p>作品链接：<strong>${workUrl}</strong></p><p><strong>原因：${reason}</strong></p><p>请根据要求修改后重新提交。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "admin_shop_promotion_submit_notice_mail": {
+    "type": "后台业务提醒",
+    "title": "有新的推广作品待审核",
+    "content": "<p>用户 <strong>${username}</strong>（${email}）提交了新的推广作品。</p><p>作品链接：<strong>${workUrl}</strong></p><p>提交时间：<strong>${submitTime}</strong></p><p>请前往后台 <strong>商店管理 → 推广审核</strong> 处理。</p>"
+  },
+  "external_domain_activated": {
+    "type": "域名通知",
+    "title": "域名已在 DnsNeko 激活",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” NS 解析已生效，域名已在 DnsNeko 激活务。</p><br /><p>现可登录 <a href='https://dnsneko.com/user/domain/list'>控制台</a> 管理 DNS 解析</p>"
+  },
+  "external_domain_ns_abnormal": {
+    "type": "域名通知",
+    "title": "域名 NS 解析异常",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” NS 记录不再指向 DnsNeko，解析服务可能中断。</p><br />${parentWarning}<br /><p>如果变动符合预期，您不需要执行任何操作。</p><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "external_domain_ns_pending_12h": {
+    "type": "域名通知",
+    "title": "域名尚未完成接入",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 尚未完成 NS 接入。</p><p>若要使用请在 <strong>24 小时</strong>内完成 NS 接入，否则域名将被自动删除。这是为了避免错误添加造成的资源浪费。</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "external_domain_deleted_timeout": {
+    "type": "域名通知",
+    "title": "（外部）域名已被删除",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” 长时间未完成 NS 接入，已被系统删除。</p><p>这是为了避免错误添加造成的资源浪费，如需使用可重新添加域名并及时完成接入</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "external_domain_deleted_ns_timeout": {
+    "type": "域名通知",
+    "title": "（外部）域名已被删除",
+    "content": "<p>您的域名 “<strong>${domain}</strong>” NS 记录不再指向 DnsNeko，且长时间未恢复，已被系统删除。</p><p>这是为了避免错误添加造成的资源浪费，如需继续使用可重新添加域名并及时完成接入</p><br /><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  },
+  "external_domain_recover_success": {
+    "type": "域名通知",
+    "title": "域名找回成功",
+    "content": "<p>域名 “<strong>${domain}</strong>” 已通过 TXT 验证找回，已转移至您的账号。</p><br /><p>现可登录 <a href='https://dnsneko.com/user/domain/list'>控制台</a> 管理 DNS 解析</p>"
+  },
+  "external_domain_recover_notice": {
+    "type": "域名通知",
+    "title": "域名已被找回",
+    "content": "<p>您账号下的域名 “<strong>${domain}</strong>” 已通过 TXT 验证被其他用户找回。</p><br /><p>如果这是预期变动，您不需要执行任何操作。</p><p>若有疑问请联系：<a href='mailto:support@dnsneko.com'>Support@DnsNeko.com</a></p>"
+  }
+}

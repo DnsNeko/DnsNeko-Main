@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林悦 — UI/UX 设计师</title>
+  <meta name="description" content="林悦，上海 UI/UX 设计师，专注于数字产品体验与界面设计。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            surface: '#FAFAFA',
+            ink: '#09090B',
+            accent: '#2563EB',
+          },
+          fontFamily: {
+            sans: ['Archivo', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          transitionDuration: { DEFAULT: '200ms' },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    :focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-ink font-sans antialiased">
+
+  <!-- Floating Nav -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4" role="banner">
+    <nav aria-label="主导航" class="max-w-5xl mx-auto bg-white/80 backdrop-blur-md border border-zinc-200/60 rounded-full px-6 py-3 flex items-center justify-between shadow-sm">
+      <a href="index.html" class="font-display font-semibold text-lg tracking-tight hover:text-accent transition-colors duration-200 focus-visible:rounded-full" aria-current="page">林悦</a>
+      <ul class="flex items-center gap-1 sm:gap-2">
+        <li><a href="index.html" class="px-3 py-1.5 rounded-full text-sm font-medium bg-ink text-white transition-colors duration-200" aria-current="page">首页</a></li>
+        <li><a href="journey.html" class="px-3 py-1.5 rounded-full text-sm font-medium text-zinc-600 hover:text-ink hover:bg-zinc-100 transition-colors duration-200">历程</a></li>
+        <li><a href="works.html" class="px-3 py-1.5 rounded-full text-sm font-medium text-zinc-600 hover:text-ink hover:bg-zinc-100 transition-colors duration-200">作品</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center px-4 pt-28 pb-16" aria-labelledby="hero-heading">
+      <div class="max-w-5xl mx-auto w-full">
+        <div class="reveal">
+          <p class="text-sm font-medium text-accent tracking-widest uppercase mb-4">UI/UX 设计师 · 上海</p>
+          <h1 id="hero-heading" class="font-display text-5xl sm:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
+            用设计<br>连接人与产品
+          </h1>
+          <p class="text-lg sm:text-xl text-zinc-600 max-w-xl leading-relaxed mb-10">
+            我是林悦，专注于金融科技与消费类 App 的用户体验设计。相信好的界面不仅是视觉，更是对用户需求的深度理解。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="works.html" class="inline-flex items-center gap-2 bg-accent text-white px-6 py-3 rounded-full font-medium hover:bg-blue-700 transition-colors duration-200">
+              查看作品
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+            </a>
+            <a href="journey.html" class="inline-flex items-center gap-2 border border-zinc-300 px-6 py-3 rounded-full font-medium hover:border-ink hover:bg-zinc-50 transition-colors duration-200">
+              了解历程
+            </a>
+          </div>
+        </div>
+        <div class="reveal mt-20 grid grid-cols-3 gap-6 max-w-md" style="transition-delay: 0.15s">
+          <div>
+            <p class="font-display text-3xl font-bold">8+</p>
+            <p class="text-sm text-zinc-500 mt-1">年设计经验</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-bold">40+</p>
+            <p class="text-sm text-zinc-500 mt-1">完成项目</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-bold">12</p>
+            <p class="text-sm text-zinc-500 mt-1">设计奖项</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work -->
+    <section class="px-4 py-24 bg-white" aria-labelledby="featured-heading">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 gap-4">
+          <div>
+            <h2 id="featured-heading" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">精选作品</h2>
+            <p class="text-zinc-500 mt-2">近期最具代表性的三个设计项目</p>
+          </div>
+          <a href="works.html" class="inline-flex items-center gap-1 text-accent font-medium hover:gap-2 transition-all duration-200">
+            全部作品
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="reveal group cursor-pointer">
+            <a href="works.html" class="block">
+              <div class="aspect-[4/3] bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl overflow-hidden mb-4 group-hover:shadow-lg transition-shadow duration-200">
+                <div class="w-full h-full flex items-center justify-center p-8">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-24 h-24 text-accent/30" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-accent uppercase tracking-wider">金融科技</span>
+              <h3 class="font-display text-xl font-semibold mt-1 group-hover:text-accent transition-colors duration-200">智汇理财 App 改版</h3>
+              <p class="text-zinc-500 text-sm mt-2 leading-relaxed">为 300 万用户重新设计理财流程，转化率提升 34%。</p>
+            </a>
+          </article>
+
+          <article class="reveal group cursor-pointer" style="transition-delay: 0.1s">
+            <a href="works.html" class="block">
+              <div class="aspect-[4/3] bg-gradient-to-br from-violet-50 to-violet-100 rounded-2xl overflow-hidden mb-4 group-hover:shadow-lg transition-shadow duration-200">
+                <div class="w-full h-full flex items-center justify-center p-8">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-24 h-24 text-violet-400/40" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-accent uppercase tracking-wider">品牌设计</span>
+              <h3 class="font-display text-xl font-semibold mt-1 group-hover:text-accent transition-colors duration-200">青禾健康品牌体系</h3>
+              <p class="text-zinc-500 text-sm mt-2 leading-relaxed">从 Logo 到 App 全链路视觉规范，覆盖 12 个触点。</p>
+            </a>
+          </article>
+
+          <article class="reveal group cursor-pointer sm:col-span-2 lg:col-span-1" style="transition-delay: 0.2s">
+            <a href="works.html" class="block">
+              <div class="aspect-[4/3] bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl overflow-hidden mb-4 group-hover:shadow-lg transition-shadow duration-200">
+                <div class="w-full h-full flex items-center justify-center p-8">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-24 h-24 text-emerald-400/40" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 18.75h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-medium text-accent uppercase tracking-wider">设计系统</span>
+              <h3 class="font-display text-xl font-semibold mt-1 group-hover:text-accent transition-colors duration-200">Nova 组件库</h3>
+              <p class="text-zinc-500 text-sm mt-2 leading-relaxed">企业级 Design System，120+ 组件，服务 6 条产品线。</p>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="px-4 py-24" aria-labelledby="skills-heading">
+      <div class="max-w-5xl mx-auto reveal">
+        <h2 id="skills-heading" class="font-display text-3xl font-bold tracking-tight mb-10">设计能力</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-6 bg-white rounded-2xl border border-zinc-100 hover:border-accent/30 hover:shadow-sm transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-accent mb-3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-2.017-1.667-3.75-4.22-3.75Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25c-2.717 0-5.185 1.098-6.978 2.874a9.75 9.75 0 0 0 0 13.752A9.75 9.75 0 0 0 12 21.75a9.75 9.75 0 0 0 6.978-2.874 9.75 9.75 0 0 0 0-13.752A9.75 9.75 0 0 0 12 2.25Z"/></svg>
+            <h3 class="font-display font-semibold">用户研究</h3>
+            <p class="text-sm text-zinc-500 mt-2">访谈、可用性测试、旅程地图</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl border border-zinc-100 hover:border-accent/30 hover:shadow-sm transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-accent mb-3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+            <h3 class="font-display font-semibold">交互设计</h3>
+            <p class="text-sm text-zinc-500 mt-2">原型、动效、信息架构</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl border border-zinc-100 hover:border-accent/30 hover:shadow-sm transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-accent mb-3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z"/></svg>
+            <h3 class="font-display font-semibold">视觉设计</h3>
+            <p class="text-sm text-zinc-500 mt-2">界面、图标、品牌视觉</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl border border-zinc-100 hover:border-accent/30 hover:shadow-sm transition-all duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-accent mb-3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+            <h3 class="font-display font-semibold">设计系统</h3>
+            <p class="text-sm text-zinc-500 mt-2">组件库、Token、文档</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="px-4 py-12 border-t border-zinc-200" role="contentinfo">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div>
+        <p class="font-display font-semibold text-lg">林悦</p>
+        <p class="text-sm text-zinc-500 mt-1">UI/UX 设计师 · 上海</p>
+      </div>
+      <div class="flex flex-col sm:items-end gap-2 text-sm">
+        <a href="mailto:linyue.design@example.com" class="inline-flex items-center gap-2 text-zinc-600 hover:text-accent transition-colors duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          linyue.design@example.com
+        </a>
+        <a href="https://www.linkedin.com" class="inline-flex items-center gap-2 text-zinc-600 hover:text-accent transition-colors duration-200" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <p class="max-w-5xl mx-auto text-xs text-zinc-400 mt-8">&copy; 2026 林悦. 保留所有权利。</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

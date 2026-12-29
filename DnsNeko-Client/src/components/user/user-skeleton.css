@@ -1,0 +1,23 @@
+@keyframes user-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.user-sk__block {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ebeef5 0%, #f5f7fa 45%, #ebeef5 90%);
+  background-size: 200% 100%;
+  animation: user-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-sk__block {
+    animation: none;
+    background: #ebeef5;
+  }
+}

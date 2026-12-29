@@ -1,0 +1,15 @@
+mkdir -p /Shell
+
+上传 mysql_repl_monitor.sh 到 /Shell
+
+chmod +x /Shell/mysql_repl_monitor.sh
+
+systemctl status cron
+
+crontab -e
+
+添加：
+
+*/5 * * * * /bin/bash /Shell/mysql_repl_monitor.sh >> /Shell/mysql_repl_monitor_cron.log 2>&1
+
+保存退出

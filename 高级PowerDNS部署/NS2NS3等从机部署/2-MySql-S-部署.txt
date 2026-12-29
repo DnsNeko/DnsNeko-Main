@@ -1,0 +1,46 @@
+1.创建目录：
+mkdir -p /data/mysql-slave/data
+mkdir -p /data/mysql-slave/conf
+
+2.上传 my.cnf 到  /data/mysql-slave/conf/
+
+3.创建目录：
+mkdir -p /Docker/MySQL
+
+4.上传 MySql/docker-compose.yml 到 /Docker/MySQL/
+
+5.创建容器：
+cd /Docker/MySQL
+docker compose up -d
+
+6.配置主从：
+docker exec -it mysql-slave mysql -uroot -p
+依次执行：
+CHANGE MASTER TO
+SOURCE_HOST='<主节点IP>',
+SOURCE_PORT=3306,
+SOURCE_USER='repl',
+SOURCE_PASSWORD='<MySQL主从复制密码>',
+SOURCE_AUTO_POSITION=1;
+如果失败（低版本MySQL）：
+CHANGE MASTER TO
+    MASTER_HOST='<主节点IP>',
+    MASTER_PORT=3306,
+    MASTER_USER='repl',
+    MASTER_PASSWORD='<MySQL主从复制密码>',
+    MASTER_AUTO_POSITION=1;
+启动：
+START REPLICA;
+如果失败：
+START SLAVE;
+验证：
+SHOW REPLICA STATUS\G
+如果失败：
+SHOW SLAVE STATUS\G
+应得到：
+Replica_IO_Running: Yes
+Replica_SQL_Running: Yes
+
+7.<通过NS1(MySql-M主机)导入数据库>
+导入 备份SQL 或 PDNS官方初始化脚本
+https://raw.githubusercontent.com/PowerDNS/pdns/master/modules/gmysqlbackend/schema.mysql.sql

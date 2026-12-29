@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/DnsNeko-Client/GlobeStream3D" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/DnsNeko-IndexPage" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/alibabacloud-java-sdk" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/tencentcloud-sdk-java" vcs="Git" />
+  </component>
+</project>
